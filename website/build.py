@@ -28,8 +28,8 @@ RELEASES_URL = REPO_URL + "/releases"
 NAME = "gLabels Plus"
 VERSION = "5.1.6"
 RELEASE_DATE = "2026-11-28"          # ISO date of the release named by VERSION
-UPDATED = "2026-11-28"               # last content update, shown on every page
-UPDATED_HUMAN = "28 November 2026"
+UPDATED = "2026-12-17"               # last content update, shown on every page
+UPDATED_HUMAN = "17 December 2026"
 RELEASE_TAG = "v" + VERSION          # GitHub release tag the download buttons fall back to
 PKG_VERSION = "5.1"                  # version string used in the release asset file names
 DOWNLOAD_BASE = f"{RELEASES_URL}/download/{RELEASE_TAG}/"
@@ -295,7 +295,50 @@ FAQ = [
 FAQ_HOME = 6   # questions shown (and marked up as FAQPage) on the home page
 
 NAV = [("features.html", "Features"), ("download.html", "Download"), ("whats-new.html", "What's New"),
-       ("faq.html", "FAQ"), ("donate.html", "Donate")]
+       ("blog.html", "Blog"), ("faq.html", "FAQ"), ("donate.html", "Donate")]
+
+# Blog posts, newest first. The body of each lives in website/posts/<slug>.html.
+# keywords: the searches the post is written to answer (from Google Keyword Planner).
+BLOG = [
+    dict(slug="free-label-printing-software", date="2026-12-17", read=7,
+         title="Free Label Printing Software: Design and Print Labels Offline",
+         h1="Free label printing software that works offline",
+         description="Looking for free label printing software? Compare what to look for and design address, product, Avery sheet and thermal labels offline with gLabels Plus.",
+         keywords="free label printing software, free label software, label design software, label maker software, avery label software"),
+    dict(slug="thermal-printer-label-software", date="2026-12-14", read=7,
+         title="Label Software for Thermal Printers: TSC, Xprinter, Godex and Zebra",
+         h1="Label software for TSC, Xprinter, Godex and Zebra thermal printers",
+         description="Free label software for thermal printers: set up TSC, Xprinter, Godex and Zebra roll labels, pick the right size, and print sharp barcodes from Windows, Linux or Mac.",
+         keywords="thermal printer software, label software for thermal printer, tsc label software, xprinter software, godex software, thermal label software"),
+    dict(slug="barcode-maker", date="2026-12-11", read=6,
+         title="Barcode Maker: How to Make and Print Barcode Labels for Free",
+         h1="How to make and print barcode labels for free",
+         description="Use a free barcode maker to create Code 128, EAN-13, UPC-A and QR code labels, choose the right barcode type, and print them on sheets or a thermal printer.",
+         keywords="barcode maker, barcode generator software, barcode label design software, generate bar code, barcode labels"),
+    dict(slug="print-labels-from-excel", date="2026-12-08", read=6,
+         title="How to Print Labels from Excel, with Barcodes (Free)",
+         h1="How to print labels from Excel, with barcodes",
+         description="Print labels from an Excel spreadsheet step by step: save as CSV, merge names, prices and barcodes into a label, preview every row and print, free.",
+         keywords="print labels from excel, mail merge labels, barcode labels from excel, excel to barcode labels"),
+    dict(slug="zebra-label-software", date="2026-12-04", read=6,
+         title="Zebra Label Software: A Free ZebraDesigner Alternative",
+         h1="Zebra label software: a free ZebraDesigner alternative",
+         description="Design and print Zebra labels without a paid licence. How gLabels Plus compares with ZebraDesigner, and how to set up 4×6 and 50×25 mm Zebra labels.",
+         keywords="zebra designer, zebra label software, zebra label printer software, zebradesigner alternative"),
+    dict(slug="free-bartender-alternative", date="2026-12-01", read=7,
+         title="Free BarTender Alternative for Barcode Labels (Windows, Linux, Mac)",
+         h1="A free BarTender alternative for barcode labels",
+         description="Looking for a free BarTender alternative? gLabels Plus designs barcode, product and shipping labels with CSV merge on Windows, Linux and macOS, with no licence fee.",
+         keywords="bartender alternative, free bartender alternative, bartender software, nicelabel alternative"),
+    dict(slug="free-barcode-label-software", date="2026-11-27", read=8,
+         title="Free Barcode Label Software for Windows, Linux and Mac (2026)",
+         h1="Free barcode label software for Windows, Linux and Mac",
+         description="The barcode software buyer's checklist and a free, open-source pick: design, generate and print barcode labels on any printer with gLabels Plus.",
+         keywords="barcode software, free barcode software, barcode label software, barcode printing software, barcode label printing software, open source barcode software"),
+]
+for _post in BLOG:
+    _post["file"] = "blog/" + _post["slug"] + ".html"   # served at /blog/<slug>.html
+    _post["label"] = _post["h1"][0].upper() + _post["h1"][1:]
 
 
 # --------------------------------------------------------------------------
@@ -305,12 +348,12 @@ NAV = [("features.html", "Features"), ("download.html", "Download"), ("whats-new
 PAGES = {
     "index": dict(
         file="index.html", label="Home",
-        title="gLabels Plus: Free Barcode & Thermal Label Designer",
-        description="Free, open-source, offline label designer for Windows, Linux and macOS. 1,800+ templates, CSV mail merge and barcode labels for Zebra, TSC and Xprinter.",
+        title="gLabels Plus: Free Barcode Label Software & Label Designer",
+        description="Free, open-source barcode label software for Windows, Linux and macOS. Design and print barcode, QR and thermal labels for Zebra, TSC and Xprinter, with CSV merge.",
     ),
     "features": dict(
         file="features.html", label="Features",
-        title="gLabels Plus Features: Barcodes, CSV Merge, 1,800+ Templates",
+        title="Barcode & Label Printing Software Features | gLabels Plus",
         description="All gLabels Plus features: barcodes and QR codes, CSV mail merge, 1,800+ templates, thermal roll presets, Projects, one-key tools and print to PDF.",
     ),
     "download": dict(
@@ -327,6 +370,11 @@ PAGES = {
         file="barcode-labels.html", label="Barcode Labels",
         title="Barcode Label Sizes for Thermal Printers | gLabels Plus",
         description="24 free barcode label templates for Zebra, TSC, Xprinter and Godex thermal printers, from 30 × 15 mm and 50 × 25 mm to 4 × 6 inch shipping labels.",
+    ),
+    "blog": dict(
+        file="blog.html", label="Blog",
+        title="gLabels Plus Blog: Barcode and Label Printing Guides",
+        description="Guides to free barcode software, printing labels from Excel, thermal printer setup for Zebra, TSC, Xprinter and Godex, and free BarTender alternatives.",
     ),
     "faq": dict(
         file="faq.html", label="FAQ",
@@ -536,7 +584,28 @@ def tool_keys_html():
     return "\n".join(f'          <li><kbd>{k}</kbd><span>{esc(t)}</span></li>' for k, t in TOOL_KEYS)
 
 
+def human_date(iso):
+    y, m, d = iso.split("-")
+    months = ["January", "February", "March", "April", "May", "June", "July", "August",
+              "September", "October", "November", "December"]
+    return f"{int(d)} {months[int(m) - 1]} {y}"
+
+
+def post_card(post):
+    return (f'        <article class="card post-card">\n'
+            f'          <p class="post-meta"><time datetime="{post["date"]}">{human_date(post["date"])}</time> · {post["read"]} min read</p>\n'
+            f'          <h3><a href="{post["file"]}">{esc(post["title"])}</a></h3>\n'
+            f'          <p>{esc(post["description"])}</p>\n'
+            f'        </article>')
+
+
+def blog_list(posts=None):
+    return "\n".join(post_card(p) for p in (BLOG if posts is None else posts))
+
+
 PLACEHOLDERS = {
+    "{{blog_list}}": blog_list,
+    "{{blog_latest}}": lambda: blog_list(BLOG[:3]),
     "{{presets}}": lambda: preset_cards(),
     "{{presets_teaser}}": lambda: preset_cards([PRESETS[i] for i in (4, 7, 12, 18)]),
     "{{preset_table}}": preset_table,
@@ -621,8 +690,10 @@ def software_app(extra=None):
 
 def breadcrumb(page):
     items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL}]
+    if page.get("slug"):
+        items.append({"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE_URL + "blog.html"})
     if page["file"] != "index.html":
-        items.append({"@type": "ListItem", "position": 2, "name": page["label"], "item": SITE_URL + page["file"]})
+        items.append({"@type": "ListItem", "position": len(items) + 1, "name": page["label"], "item": SITE_URL + page["file"]})
     return {"@type": "BreadcrumbList", "itemListElement": items}
 
 
@@ -688,6 +759,21 @@ def schema_for(key, page):
              ]}]
     elif key == "faq":
         graph += [webpage(page, "WebPage"), faq_schema(FAQ)]
+    elif key == "blog":
+        graph += [webpage(page, "CollectionPage"), {
+            "@type": "Blog", "@id": SITE_URL + "blog.html#blog", "name": page["title"],
+            "url": SITE_URL + "blog.html", "publisher": {"@id": MAINTAINER["@id"]},
+            "blogPost": [{"@id": SITE_URL + p["file"] + "#article"} for p in BLOG]}]
+    elif key == "post":
+        url = SITE_URL + page["file"]
+        graph += [webpage(page) | {"dateModified": page["date"], "datePublished": page["date"]}, {
+            "@type": "BlogPosting", "@id": url + "#article", "headline": page["title"],
+            "description": page["description"], "keywords": page["keywords"],
+            "datePublished": page["date"], "dateModified": page["date"], "inLanguage": "en",
+            "author": {"@id": MAINTAINER["@id"]}, "publisher": {"@id": MAINTAINER["@id"]},
+            "image": OG_IMAGE, "about": {"@id": SITE_URL + "#software"},
+            "isPartOf": {"@id": SITE_URL + "blog.html#blog"}, "mainEntityOfPage": url},
+            software_app()]
     elif key == "donate":
         graph += [webpage(page)]
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
@@ -759,6 +845,7 @@ def footer():
       <a href="download.html">Download</a>
       <a href="whats-new.html">What's New</a>
       <a href="barcode-labels.html">Barcode label sizes</a>
+      <a href="blog.html">Blog and guides</a>
       <a href="./#screenshots">Screenshots</a>
     </nav>
     <nav aria-label="Developers">
@@ -812,7 +899,8 @@ def head(key, page):
 {canonical}  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="sitemap" type="application/xml" href="sitemap.xml">
   <link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
-  <meta property="og:type" content="{"article" if key == "whats-new" else "website"}">
+  <meta property="og:type" content="{"article" if key in ("whats-new", "post") else "website"}">
+{f'  <meta property="article:published_time" content="{page["date"]}">' + chr(10) if key == "post" else ""}
   <meta property="og:site_name" content="{NAME}">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="{esc(page["title"])}">
@@ -835,9 +923,19 @@ def crumbs(page):
     if page["file"] == "index.html":
         return ""
     return f'''    <nav class="crumbs wrap" aria-label="Breadcrumb">
-      <ol><li><a href="./">Home</a></li><li aria-current="page">{esc(page["label"])}</li></ol>
+      <ol><li><a href="./">Home</a></li>{'<li><a href="blog.html">Blog</a></li>' if page.get("slug") else ""}<li aria-current="page">{esc(page["label"])}</li></ol>
     </nav>
 '''
+
+
+def up_one_level(page_html):
+    """Make the site-relative links of a page one folder down (blog/) point back up to the site root."""
+    def fix(m):
+        attr, url = m.group(1), m.group(2)
+        if re.match(r"(?:[a-z]+:|#|/|\.\./)", url):
+            return m.group(0)
+        return f'{attr}="../{url[2:] if url.startswith("./") else url}"'
+    return re.sub(r'\b(href|src)="([^"]*)"', fix, page_html)
 
 
 def render(key, page, body):
@@ -847,23 +945,58 @@ def render(key, page, body):
     leftover = re.findall(r"\{\{[a-z_]+\}\}", body)
     if leftover:
         raise SystemExit(f"{key}: unknown placeholders {leftover}")
-    return (head(key, page) + '\n<body id="top">\n\n' + header(page["file"]) +
-            '\n<main id="main">\n' + crumbs(page) + body.rstrip() + "\n\n</main>\n\n" + footer() +
-            "</body>\n</html>\n")
+    out = (head(key, page) + '\n<body id="top">\n\n' + header("blog.html" if key == "post" else page["file"]) +
+           '\n<main id="main">\n' + crumbs(page) + body.rstrip() + "\n\n</main>\n\n" + footer() +
+           "</body>\n</html>\n")
+    return up_one_level(out) if "/" in page["file"] else out
 
 
 # --------------------------------------------------------------------------
 # Extra files
 # --------------------------------------------------------------------------
 
+def post_body(post):
+    """Wrap a blog post's own HTML (website/posts/<slug>.html) with its hero, byline and related posts."""
+    text = (ROOT / "posts" / (post["slug"] + ".html")).read_text(encoding="utf-8")
+    related = [p for p in BLOG if p is not post][:3]
+    return f'''  <section class="page-hero">
+    <div class="wrap narrow">
+      <p class="eyebrow">Guide</p>
+      <h1>{esc(post["h1"])}</h1>
+      <p class="byline">By <a href="https://usmansaif.com" rel="author">Usman Saif</a>, maintainer of gLabels Plus · <time datetime="{post["date"]}">{human_date(post["date"])}</time> · {post["read"]} min read</p>
+    </div>
+  </section>
+
+  <article class="section post">
+    <div class="wrap narrow post-body">
+{text.rstrip()}
+      <p class="post-cta"><a class="btn btn-primary" href="download.html">Download gLabels Plus free</a> <a class="btn btn-ghost" href="features.html">See all features</a></p>
+    </div>
+  </article>
+
+  <section class="section section-alt" aria-labelledby="related-h">
+    <div class="wrap">
+      <h2 id="related-h">More guides</h2>
+      <div class="cards cards-3">
+{blog_list(related)}
+      </div>
+      <p class="more"><a href="blog.html">All guides</a></p>
+    </div>
+  </section>
+'''
+
+
 def sitemap():
     """Plain sitemaps.org 0.9 sitemap (no extensions), so every validator accepts it."""
     prio = {"index": "1.0", "download": "0.9", "features": "0.9", "whats-new": "0.8",
-            "barcode-labels": "0.8", "faq": "0.7", "donate": "0.5"}
+            "barcode-labels": "0.8", "blog": "0.7", "faq": "0.7", "donate": "0.5"}
     urls = []
     for key, page in PAGES.items():
         loc = SITE_URL + ("" if page["file"] == "index.html" else page["file"])
-        urls.append(f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{UPDATED}</lastmod>\n    <priority>{prio[key]}</priority>\n  </url>")
+        lastmod = BLOG[0]["date"] if key == "blog" else UPDATED
+        urls.append(f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lastmod}</lastmod>\n    <priority>{prio[key]}</priority>\n  </url>")
+    for post in BLOG:
+        urls.append(f"  <url>\n    <loc>{SITE_URL}{post['file']}</loc>\n    <lastmod>{post['date']}</lastmod>\n    <priority>0.8</priority>\n  </url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
 
@@ -872,7 +1005,7 @@ def image_sitemap():
     """Google image sitemap: every image shown on each page, read from the built pages."""
     ns = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'
     urls = []
-    for key, page in PAGES.items():
+    for page in list(PAGES.values()) + BLOG:
         loc = SITE_URL + ("" if page["file"] == "index.html" else page["file"])
         html_text = (OUT / page["file"]).read_text(encoding="utf-8")
         seen = []
@@ -899,6 +1032,7 @@ def robots():
 def llms_txt():
     pages = "\n".join(f"- [{p['label']}]({SITE_URL}{'' if p['file'] == 'index.html' else p['file']}): {p['description']}"
                       for p in PAGES.values())
+    pages += "\n" + "\n".join(f"- [{p['title']}]({SITE_URL}{p['file']}): {p['description']}" for p in BLOG)
     faq = "\n\n".join(f"### {q}\n{a}" for q, a in FAQ)
     presets = "\n".join(f"- {mm} mm ({inch} in): {use}" for mm, inch, use, *_ in PRESETS)
     notes = "\n".join(f"- {strip_tags(i)}" for i in RELEASE_NOTES[0][1])
@@ -941,6 +1075,10 @@ def main():
         body = (ROOT / "pages" / (key + ".html")).read_text(encoding="utf-8")
         (OUT / page["file"]).write_text(render(key, page, body), encoding="utf-8")
         print("wrote", page["file"])
+    (OUT / "blog").mkdir(exist_ok=True)
+    for post in BLOG:
+        (OUT / post["file"]).write_text(render("post", post, post_body(post)), encoding="utf-8")
+        print("wrote", post["file"])
     notfound = dict(file="404.html", label="Page not found", title="Page not found (404) | gLabels Plus",
                     description="This page doesn't exist. Go to the gLabels Plus home page, features, download or FAQ to find the free label designer.")
     body = (ROOT / "pages" / "404.html").read_text(encoding="utf-8")

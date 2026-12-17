@@ -1,0 +1,43 @@
+      <p class="answer">You can design and print Zebra labels for free with gLabels Plus. It prints to Zebra desktop and industrial printers through the normal Zebra driver on Windows, Linux and macOS, includes ready-made roll sizes such as 4×6 inch shipping and 50 × 25 mm barcode labels, and can also print to other brands if you change printers later.</p>
+
+      <p>Zebra's own ZebraDesigner comes in a free Essentials edition and a paid Professional edition. Essentials is fine for simple fixed labels, but printing variable data such as a list of products from a spreadsheet is a Professional feature, and both editions run on Windows and print only to Zebra printers. gLabels Plus removes those limits without a licence fee.</p>
+
+      <h2>ZebraDesigner vs gLabels Plus</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">gLabels Plus</th><th scope="col">ZebraDesigner</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Price</th><td>Free</td><td>Free Essentials, paid Professional</td></tr>
+            <tr><th scope="row">Platforms</th><td>Windows, Linux, macOS</td><td>Windows</td></tr>
+            <tr><th scope="row">Printers</th><td>Any printer, including Zebra</td><td>Zebra only</td></tr>
+            <tr><th scope="row">Labels from CSV / spreadsheet</th><td>Yes</td><td>Professional only</td></tr>
+            <tr><th scope="row">Output</th><td>Through the printer driver</td><td>ZPL to the printer</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Set up a Zebra label in gLabels Plus</h2>
+      <ol>
+        <li>Install the Zebra driver for your printer (on Linux, CUPS includes Zebra ZPL drivers) and print a test page from the system settings.</li>
+        <li>In the driver settings, set the media type (direct thermal or thermal transfer), the label size and the gap or black-mark sensing to match your roll.</li>
+        <li>Open gLabels Plus, click <b>New label</b>, choose <b>Barcode labels</b> and pick your size. Common Zebra sizes include <b>101.6 × 152.4 mm (4 × 6 in)</b> for shipping, <b>50.8 × 25.4 mm (2 × 1 in)</b> and <b>76 × 51 mm (3 × 2 in)</b>.</li>
+        <li>Add a barcode with <kbd>B</kbd> and text with <kbd>T</kbd>, or start from a sample with <b>File &gt; New from Sample</b>.</li>
+        <li>Print one label first and check that it starts at the top edge of the label. If it drifts, calibrate the printer's media sensor and check the driver size again.</li>
+      </ol>
+      <p>The full list of roll sizes, in millimetres and inches, is on the <a href="barcode-labels.html">barcode label sizes page</a>.</p>
+
+      <h2>Tips for sharp barcodes on Zebra printers</h2>
+      <ul>
+        <li><b>Match the resolution.</b> Most Zebra desktop printers are 203 dpi; some are 300 dpi. Set it in the driver so barcode bars land on whole dots.</li>
+        <li><b>Keep bars thick enough.</b> On 203 dpi printers make Code 128 barcodes wide enough that the narrowest bar is at least 2 dots (about 0.25 mm).</li>
+        <li><b>Use black only.</b> Thermal printers have no grey. gLabels Plus symbols and sticker samples are pure black and white for this reason.</li>
+        <li><b>Leave a quiet zone.</b> Keep a clear margin either side of a barcode so scanners find its edges.</li>
+        <li><b>Adjust darkness, not size.</b> If bars look thin or blurred, change darkness and speed in the driver before redesigning the label.</li>
+      </ul>
+
+      <h2>Printing many Zebra labels from a list</h2>
+      <p>This is the job ZebraDesigner Essentials can't do. In gLabels Plus, connect a CSV file of your products, set the barcode to a column and print: each row becomes a label. See <a href="blog/print-labels-from-excel.html">How to print labels from Excel, with barcodes</a> for the steps.</p>
+
+      <h2>What gLabels Plus does not do</h2>
+      <p>It does not write ZPL, so features that only exist as printer commands, such as RFID encoding or storing formats in the printer's memory, still need Zebra's tools. For designing and printing barcode, shipping and product labels, the driver route works on every Zebra printer with a driver.</p>
+      <p>Using other thermal printers too? Read <a href="blog/thermal-printer-label-software.html">Label software for TSC, Xprinter, Godex and Zebra thermal printers</a>.</p>

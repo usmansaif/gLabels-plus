@@ -623,3 +623,24 @@ td:nth-child(2) { color: var(--muted); font-variant-numeric: tabular-nums; }
   .fcard-wide .fcard-body { padding: 18px 20px 20px; }
 }
 .hero-new:has(.new-tag) { padding-left: 6px; }
+
+/* ---------- Blog ---------- */
+.narrow { max-width: 780px; }
+.post { padding-top: 40px; }
+.post-body { font-size: 1.06rem; line-height: 1.75; }
+.post-body h2 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); margin: 2em 0 .6em; }
+.post-body h3 { font-size: 1.15rem; margin: 1.6em 0 .5em; }
+.post-body p, .post-body li { color: var(--text); }
+.post-body ul, .post-body ol { padding-left: 1.3em; margin: 0 0 1.2em; }
+.post-body li { margin: .35em 0; }
+.post-body .answer { font-size: 1.12rem; }
+.post-body .table-wrap { margin: 1.2em 0 1.6em; }
+.post-body figure { margin: 1.6em 0; }
+.post-body figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.post-body figcaption { color: var(--muted); font-size: .9rem; margin-top: 8px; }
+.post-body .note { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; }
+.post-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2.4em; }
+.post-card h3 { font-size: 1.12rem; margin: 0 0 .5em; }
+.post-card h3 a { color: var(--text); text-decoration: none; }
+.post-card h3 a:hover { color: var(--accent); }
+.post-meta { color: var(--muted); font-size: .85rem; margin: 0 0 8px !important; }

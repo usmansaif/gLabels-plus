@@ -1,0 +1,41 @@
+      <p class="answer">To print labels from Excel, save the sheet as a CSV file, connect it to a label design in gLabels Plus, and place the columns on the label as text or barcodes. Each row becomes one label. You can check every record in the preview before printing, on sheet labels such as Avery 5160 or on a thermal roll printer.</p>
+
+      <p>Word's mail merge can print address labels from Excel, but it has no real barcode support and it struggles with thermal roll labels. A label program that reads your spreadsheet directly is faster and puts a real barcode on every label.</p>
+
+      <h2>Step 1: prepare the spreadsheet</h2>
+      <ul>
+        <li>Put column names in the first row, for example <i>SKU</i>, <i>Name</i>, <i>Price</i>, <i>Barcode</i>.</li>
+        <li>One product, address or item per row, with no merged cells or blank rows in between.</li>
+        <li>Format long numbers such as EAN-13 codes as <b>Text</b> in Excel, or Excel will turn them into 5.01235E+12 and drop leading zeros.</li>
+        <li>If you need two labels of the same item, repeat the row twice.</li>
+      </ul>
+
+      <h2>Step 2: save as CSV</h2>
+      <p>In Excel choose <b>File &gt; Save As</b> and pick <b>CSV UTF-8 (Comma delimited)</b>. In Google Sheets use <b>File &gt; Download &gt; Comma-separated values</b>; in LibreOffice Calc use <b>File &gt; Save As &gt; Text CSV</b>. UTF-8 keeps accents and other scripts, such as Urdu, intact. gLabels Plus reads CSV, TSV and JSON files and detects the delimiter and encoding for you.</p>
+
+      <h2>Step 3: choose the label</h2>
+      <p>Open <a href="download.html">gLabels Plus</a> and click <b>New label</b>. Search by part number (<i>avery 5160</i>, <i>avery l7160</i>) or by size (<i>2x1</i>, <i>50x25</i>). For thermal printers, open the <b>Barcode labels</b> category; the <a href="barcode-labels.html">24 roll sizes</a> cover everything from 30 × 15 mm tags to 4×6 inch shipping labels.</p>
+
+      <h2>Step 4: connect the CSV file</h2>
+      <p>Open the <b>Merge</b> page and choose your CSV file. The columns appear in the Variables panel, and the first record appears in the preview.</p>
+
+      <h2>Step 5: put the columns on the label</h2>
+      <ol>
+        <li>Drag a column from the Variables panel onto the label, or add a text object (<kbd>T</kbd>) and type a field such as <code>${Name}</code>. Mix fixed text and fields freely: <code>Price: ${Price}</code>.</li>
+        <li>Add a barcode (<kbd>B</kbd>), pick the type (Code 128 for SKUs, EAN-13 for retail products, QR for links) and set its data to a column such as <code>${SKU}</code>.</li>
+        <li>Use <b>Previous</b> and <b>Next</b> in the merge preview to check long names, missing values and barcode lengths.</li>
+      </ol>
+
+      <h2>Step 6: print</h2>
+      <p>On the <b>Print</b> page, check the preview and print. On a partly used sheet, click the first free label in the preview so printing starts there. For a dry run, print to PDF first.</p>
+
+      <h2>Common problems and fixes</h2>
+      <ul>
+        <li><b>Barcode shows an error.</b> EAN-13 needs 12 or 13 digits and UPC-A 11 or 12. Check that Excel didn't drop a leading zero.</li>
+        <li><b>Odd characters instead of accents.</b> Save the file again as CSV UTF-8.</li>
+        <li><b>The .xlsx file won't open.</b> gLabels Plus reads CSV, not .xlsx, so it asks you to save the sheet as CSV first.</li>
+        <li><b>Text spills off the label.</b> Make the text box smaller with a smaller font, or shorten the longest values; the merge preview shows which record is too long.</li>
+      </ul>
+
+      <h2>Print from scripts</h2>
+      <p>If the CSV file is produced by another system every day, <code>glabels-batch-qt</code> prints a saved label with fresh data from the command line, with no clicks. More on the barcode side in <a href="blog/barcode-maker.html">How to make and print barcode labels for free</a>.</p>
