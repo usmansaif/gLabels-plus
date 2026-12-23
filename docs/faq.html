@@ -39,7 +39,7 @@
    "@id": "https://usmansaif.github.io/gLabels-plus/#website",
    "url": "https://usmansaif.github.io/gLabels-plus/",
    "name": "gLabels Plus",
-   "description": "Free, open-source barcode label software for Windows, Linux and macOS. Design and print barcode, QR and thermal labels for Zebra, TSC and Xprinter, with CSV merge.",
+   "description": "Free barcode label software for Windows, Linux and macOS. Open source and offline: design barcode, QR and thermal labels, with bulk printing from CSV.",
    "inLanguage": "en",
    "publisher": {
     "@id": "https://usmansaif.github.io/gLabels-plus/#maintainer"
@@ -80,13 +80,16 @@
     "@id": "https://usmansaif.github.io/gLabels-plus/#website"
    },
    "about": {
-    "@id": "https://usmansaif.github.io/gLabels-plus/#software"
+    "@type": "Thing",
+    "@id": "https://usmansaif.github.io/gLabels-plus/#software",
+    "name": "gLabels Plus",
+    "url": "https://usmansaif.github.io/gLabels-plus/"
    },
    "primaryImageOfPage": {
     "@type": "ImageObject",
     "url": "https://usmansaif.github.io/gLabels-plus/images/screenshots/editor.png"
    },
-   "dateModified": "2026-12-17",
+   "dateModified": "2026-12-23",
    "author": {
     "@id": "https://usmansaif.github.io/gLabels-plus/#maintainer"
    },
@@ -143,10 +146,34 @@
     },
     {
      "@type": "Question",
+     "name": "Is there an offline alternative to Avery Design & Print Online?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. gLabels Plus is a free desktop program that designs and prints Avery labels without an internet connection or an account. Search for the Avery part number, such as 5160, 5163 or L7160, in the product chooser, then add text, images, barcodes or a CSV mail merge and print. Your label files stay on your own computer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is gLabels Plus an alternative to DYMO Connect?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if your computer can print to your label printer through its normal driver. DYMO Connect is made for DYMO printers, while gLabels Plus is not tied to one brand and also runs on Linux. It includes templates for many DYMO labels, prints on sheet and thermal roll printers, and merges data from CSV files."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Can I generate bulk barcodes from a CSV file?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Yes. Add a barcode object, set its data to a column from your CSV file, and gLabels Plus prints one label per row, each with its own barcode and text. Check the records in the live merge preview before printing, or print from scripts with glabels-batch-qt."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I make MRP barcode labels?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Click New label in gLabels Plus, open the Barcode labels category and choose 50 × 25 mm or 38 × 25 mm. Press T to add the product name and MRP and B to add the barcode. To print many products, connect a CSV file with name, price and barcode columns, and each row prints as its own MRP label."
      }
     },
     {
@@ -235,6 +262,14 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Yes. Connect Claude once in Tools > Connect AI > Claude, then describe the label in the Claude chat panel (Ctrl+Shift+K), for example a 4×6 shipping label with a tracking barcode and a QR code. Claude picks the label size, lays out text, barcodes, QR codes and symbols, checks a preview and fixes anything that doesn't fit. Every change appears in the editor as it happens and Ctrl+Z undoes it. The chat panel docks to any side of the window. It works with Claude Code installed on your computer and your own Claude account, and you can also connect the Claude Desktop app."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does gLabels Plus work with Claude Code over MCP?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. gLabels Plus has a built-in MCP (Model Context Protocol) server that Claude Code and the Claude Desktop app can use to design labels. Connect it once in Tools > Connect AI > Claude. Claude can then create a label, add text, barcodes and QR codes, connect CSV data, check a preview and save or export a PDF in the open gLabels Plus window."
      }
     },
     {
@@ -328,12 +363,13 @@
       <p class="eyebrow">Questions</p>
       <h1>gLabels Plus FAQ</h1>
       <p class="answer">gLabels Plus is a free, open-source label designer for Linux, Windows and macOS. Below are answers to the most common questions about pricing, printers, templates, barcodes, mail merge and shortcuts.</p>
-      <p class="byline">By <a href="https://usmansaif.com" rel="author">Usman Saif</a>, maintainer · Updated <time datetime="2026-12-17">17 December 2026</time></p>
+      <p class="byline">By <a href="https://usmansaif.com" rel="author">Usman Saif</a>, maintainer · Updated <time datetime="2026-12-23">23 December 2026</time></p>
     </div>
   </section>
 
   <section class="section section-alt" aria-label="Questions and answers">
     <div class="wrap narrow">
+      <h2 class="sr">Questions and answers</h2>
       <div class="faq faq-open">
         <details>
           <summary><h3>What is gLabels Plus?</h3></summary>
@@ -356,8 +392,20 @@
           <p>Yes, for designing and printing barcode, product, address and shipping labels. gLabels Plus is free and open source, works offline on Windows, Linux and macOS, needs no account, and prints to any printer your computer can print to, including Zebra, TSC, Xprinter and Godex thermal printers. Avery sheet templates are built in, so you can design Avery labels without an internet connection. It prints through the normal printer driver and does not output printer languages such as ZPL.</p>
         </details>
         <details>
+          <summary><h3>Is there an offline alternative to Avery Design &amp; Print Online?</h3></summary>
+          <p>Yes. gLabels Plus is a free desktop program that designs and prints Avery labels without an internet connection or an account. Search for the Avery part number, such as 5160, 5163 or L7160, in the product chooser, then add text, images, barcodes or a CSV mail merge and print. Your label files stay on your own computer.</p>
+        </details>
+        <details>
+          <summary><h3>Is gLabels Plus an alternative to DYMO Connect?</h3></summary>
+          <p>Yes, if your computer can print to your label printer through its normal driver. DYMO Connect is made for DYMO printers, while gLabels Plus is not tied to one brand and also runs on Linux. It includes templates for many DYMO labels, prints on sheet and thermal roll printers, and merges data from CSV files.</p>
+        </details>
+        <details>
           <summary><h3>Can I generate bulk barcodes from a CSV file?</h3></summary>
           <p>Yes. Add a barcode object, set its data to a column from your CSV file, and gLabels Plus prints one label per row, each with its own barcode and text. Check the records in the live merge preview before printing, or print from scripts with glabels-batch-qt.</p>
+        </details>
+        <details>
+          <summary><h3>How do I make MRP barcode labels?</h3></summary>
+          <p>Click New label in gLabels Plus, open the Barcode labels category and choose 50 × 25 mm or 38 × 25 mm. Press T to add the product name and MRP and B to add the barcode. To print many products, connect a CSV file with name, price and barcode columns, and each row prints as its own MRP label.</p>
         </details>
         <details>
           <summary><h3>Can I print Urdu labels with gLabels Plus?</h3></summary>
@@ -402,6 +450,10 @@
         <details>
           <summary><h3>Can I design labels with AI, like Claude?</h3></summary>
           <p>Yes. Connect Claude once in Tools &gt; Connect AI &gt; Claude, then describe the label in the Claude chat panel (Ctrl+Shift+K), for example a 4×6 shipping label with a tracking barcode and a QR code. Claude picks the label size, lays out text, barcodes, QR codes and symbols, checks a preview and fixes anything that doesn&#x27;t fit. Every change appears in the editor as it happens and Ctrl+Z undoes it. The chat panel docks to any side of the window. It works with Claude Code installed on your computer and your own Claude account, and you can also connect the Claude Desktop app.</p>
+        </details>
+        <details>
+          <summary><h3>Does gLabels Plus work with Claude Code over MCP?</h3></summary>
+          <p>Yes. gLabels Plus has a built-in MCP (Model Context Protocol) server that Claude Code and the Claude Desktop app can use to design labels. Connect it once in Tools &gt; Connect AI &gt; Claude. Claude can then create a label, add text, barcodes and QR codes, connect CSV data, check a preview and save or export a PDF in the open gLabels Plus window.</p>
         </details>
         <details>
           <summary><h3>Does the Claude feature send my labels online?</h3></summary>
@@ -463,7 +515,7 @@
     <div class="footer-about">
       <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="28" height="28"><span>gLabels <b>Plus</b></span></a>
       <p>A free, open-source label and business card designer for Linux, Windows and macOS. Maintained by <a href="https://usmansaif.com" target="_blank" rel="noopener">Usman Saif</a>, built on gLabels by Jaye Evins.</p>
-      <p class="ver"><span class="dot"></span> Latest version 5.1.6 · Updated <time datetime="2026-12-17">17 December 2026</time></p>
+      <p class="ver"><span class="dot"></span> Latest version 5.1.6 · Updated <time datetime="2026-12-23">23 December 2026</time></p>
     </div>
     <nav aria-label="Product">
       <h2>Product</h2>

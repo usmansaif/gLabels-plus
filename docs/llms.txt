@@ -15,21 +15,21 @@
 - Custom barcode label printing solutions for businesses: contact the maintainer at https://usmansaif.com/en/contact
 
 ## Pages
-- [Home](https://usmansaif.github.io/gLabels-plus/): Free, open-source barcode label software for Windows, Linux and macOS. Design and print barcode, QR and thermal labels for Zebra, TSC and Xprinter, with CSV merge.
+- [Home](https://usmansaif.github.io/gLabels-plus/): Free barcode label software for Windows, Linux and macOS. Open source and offline: design barcode, QR and thermal labels, with bulk printing from CSV.
 - [Features](https://usmansaif.github.io/gLabels-plus/features.html): All gLabels Plus features: barcodes and QR codes, CSV mail merge, 1,800+ templates, thermal roll presets, Projects, one-key tools and print to PDF.
 - [Download](https://usmansaif.github.io/gLabels-plus/download.html): Download gLabels Plus 5.1.6 free: AppImage, .deb and .rpm for Linux, installer and portable .zip for Windows, .dmg for macOS, or build from source.
-- [What's New](https://usmansaif.github.io/gLabels-plus/whats-new.html): gLabels Plus 5.1.6 release notes: sample label library, single-key tool shortcuts, quick font search, Projects, page selector, 24 thermal barcode label sizes, splash screen and more.
+- [What's New](https://usmansaif.github.io/gLabels-plus/whats-new.html): gLabels Plus 5.1.6 release notes: design labels with Claude, resize groups, symbols, curved text, sample labels, Projects and 24 thermal label sizes.
 - [Barcode Labels](https://usmansaif.github.io/gLabels-plus/barcode-labels.html): 24 free barcode label templates for Zebra, TSC, Xprinter and Godex thermal printers, from 30 × 15 mm and 50 × 25 mm to 4 × 6 inch shipping labels.
 - [Blog](https://usmansaif.github.io/gLabels-plus/blog.html): Guides to free barcode software, printing labels from Excel, thermal printer setup for Zebra, TSC, Xprinter and Godex, and free BarTender alternatives.
 - [FAQ](https://usmansaif.github.io/gLabels-plus/faq.html): Is gLabels Plus free? Does it print Avery and Zebra labels, barcodes, QR codes and mail merge from Excel? Answers to the most common questions.
 - [Donate](https://usmansaif.github.io/gLabels-plus/donate.html): gLabels Plus is free and open source. Support it by donating, sponsoring a feature, starring it on GitHub or contributing templates and translations.
-- [Free Label Printing Software: Design and Print Labels Offline](https://usmansaif.github.io/gLabels-plus/blog/free-label-printing-software.html): Looking for free label printing software? Compare what to look for and design address, product, Avery sheet and thermal labels offline with gLabels Plus.
-- [Label Software for Thermal Printers: TSC, Xprinter, Godex and Zebra](https://usmansaif.github.io/gLabels-plus/blog/thermal-printer-label-software.html): Free label software for thermal printers: set up TSC, Xprinter, Godex and Zebra roll labels, pick the right size, and print sharp barcodes from Windows, Linux or Mac.
-- [Barcode Maker: How to Make and Print Barcode Labels for Free](https://usmansaif.github.io/gLabels-plus/blog/barcode-maker.html): Use a free barcode maker to create Code 128, EAN-13, UPC-A and QR code labels, choose the right barcode type, and print them on sheets or a thermal printer.
+- [Free Label Printing Software: Design & Print Offline](https://usmansaif.github.io/gLabels-plus/blog/free-label-printing-software.html): Looking for free label printing software? Compare what to look for and design address, product, Avery sheet and thermal labels offline with gLabels Plus.
+- [Thermal Label Software for Xprinter, TSC, Godex & Zebra](https://usmansaif.github.io/gLabels-plus/blog/thermal-printer-label-software.html): Free thermal label printing software that works offline. Set up Xprinter, TSC, Godex and Zebra rolls and print sharp barcodes on Windows, Linux or Mac.
+- [Barcode Maker: How to Make and Print Barcode Labels for Free](https://usmansaif.github.io/gLabels-plus/blog/barcode-maker.html): Free barcode maker for Code 128, EAN-13, UPC-A and QR code labels. Choose the right barcode type and print on label sheets or a thermal printer.
 - [How to Print Labels from Excel, with Barcodes (Free)](https://usmansaif.github.io/gLabels-plus/blog/print-labels-from-excel.html): Print labels from an Excel spreadsheet step by step: save as CSV, merge names, prices and barcodes into a label, preview every row and print, free.
 - [Zebra Label Software: A Free ZebraDesigner Alternative](https://usmansaif.github.io/gLabels-plus/blog/zebra-label-software.html): Design and print Zebra labels without a paid licence. How gLabels Plus compares with ZebraDesigner, and how to set up 4×6 and 50×25 mm Zebra labels.
-- [Free BarTender Alternative for Barcode Labels (Windows, Linux, Mac)](https://usmansaif.github.io/gLabels-plus/blog/free-bartender-alternative.html): Looking for a free BarTender alternative? gLabels Plus designs barcode, product and shipping labels with CSV merge on Windows, Linux and macOS, with no licence fee.
-- [Free Barcode Label Software for Windows, Linux and Mac (2026)](https://usmansaif.github.io/gLabels-plus/blog/free-barcode-label-software.html): The barcode software buyer's checklist and a free, open-source pick: design, generate and print barcode labels on any printer with gLabels Plus.
+- [Free BarTender Alternative for Windows, Linux & Mac](https://usmansaif.github.io/gLabels-plus/blog/free-bartender-alternative.html): Free, open-source BarTender alternative: design barcode, product and shipping labels with CSV merge on Windows, Linux and macOS. No licence fee.
+- [Free Barcode Label Software for Windows, Linux & Mac (2026)](https://usmansaif.github.io/gLabels-plus/blog/free-barcode-label-software.html): The barcode software buyer's checklist and a free, open-source pick: design, generate and print barcode labels on any printer with gLabels Plus.
 
 ## What's new in 5.1.6
 - Design labels with Claude: Describe a label in your own words and Claude picks the stock, lays out text, barcodes, QR codes and symbols, checks a preview and fixes what doesn't fit, while you watch in the editor.
@@ -104,8 +104,17 @@ Yes. If your operating system can print to the printer, gLabels Plus can. It inc
 ### Is gLabels Plus a free alternative to BarTender, ZebraDesigner or Avery Design & Print?
 Yes, for designing and printing barcode, product, address and shipping labels. gLabels Plus is free and open source, works offline on Windows, Linux and macOS, needs no account, and prints to any printer your computer can print to, including Zebra, TSC, Xprinter and Godex thermal printers. Avery sheet templates are built in, so you can design Avery labels without an internet connection. It prints through the normal printer driver and does not output printer languages such as ZPL.
 
+### Is there an offline alternative to Avery Design & Print Online?
+Yes. gLabels Plus is a free desktop program that designs and prints Avery labels without an internet connection or an account. Search for the Avery part number, such as 5160, 5163 or L7160, in the product chooser, then add text, images, barcodes or a CSV mail merge and print. Your label files stay on your own computer.
+
+### Is gLabels Plus an alternative to DYMO Connect?
+Yes, if your computer can print to your label printer through its normal driver. DYMO Connect is made for DYMO printers, while gLabels Plus is not tied to one brand and also runs on Linux. It includes templates for many DYMO labels, prints on sheet and thermal roll printers, and merges data from CSV files.
+
 ### Can I generate bulk barcodes from a CSV file?
 Yes. Add a barcode object, set its data to a column from your CSV file, and gLabels Plus prints one label per row, each with its own barcode and text. Check the records in the live merge preview before printing, or print from scripts with glabels-batch-qt.
+
+### How do I make MRP barcode labels?
+Click New label in gLabels Plus, open the Barcode labels category and choose 50 × 25 mm or 38 × 25 mm. Press T to add the product name and MRP and B to add the barcode. To print many products, connect a CSV file with name, price and barcode columns, and each row prints as its own MRP label.
 
 ### Can I print Urdu labels with gLabels Plus?
 Yes. gLabels Plus has the Noto Nastaliq Urdu font (regular and bold) built in, so Urdu text is shaped correctly in Nastaliq style on screen, in PDF and on paper, on Linux, Windows and macOS, even if the font is not installed. Urdu, English and numbers can be mixed on the same label, merged from a CSV file and printed next to barcodes.
@@ -139,6 +148,9 @@ Yes. Tools > Insert Symbol (Ctrl+Shift+Y) opens 151 solid black symbols made to 
 
 ### Can I design labels with AI, like Claude?
 Yes. Connect Claude once in Tools > Connect AI > Claude, then describe the label in the Claude chat panel (Ctrl+Shift+K), for example a 4×6 shipping label with a tracking barcode and a QR code. Claude picks the label size, lays out text, barcodes, QR codes and symbols, checks a preview and fixes anything that doesn't fit. Every change appears in the editor as it happens and Ctrl+Z undoes it. The chat panel docks to any side of the window. It works with Claude Code installed on your computer and your own Claude account, and you can also connect the Claude Desktop app.
+
+### Does gLabels Plus work with Claude Code over MCP?
+Yes. gLabels Plus has a built-in MCP (Model Context Protocol) server that Claude Code and the Claude Desktop app can use to design labels. Connect it once in Tools > Connect AI > Claude. Claude can then create a label, add text, barcodes and QR codes, connect CSV data, check a preview and save or export a PDF in the open gLabels Plus window.
 
 ### Does the Claude feature send my labels online?
 Only while you use it. The Claude feature is optional and stays off until you connect it. When you chat, Claude Code sends your message and the label you are working on to Anthropic so Claude can answer, under your own Claude account; gLabels Plus has no AI service or subscription of its own. In the chat panel Claude can only use the label tools and read files: it cannot run programs or change other files. Everything else in gLabels Plus works offline. Turn it off at any time in Tools > Connect AI > Claude.

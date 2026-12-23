@@ -39,7 +39,7 @@
    "@id": "https://usmansaif.github.io/gLabels-plus/#website",
    "url": "https://usmansaif.github.io/gLabels-plus/",
    "name": "gLabels Plus",
-   "description": "Free, open-source barcode label software for Windows, Linux and macOS. Design and print barcode, QR and thermal labels for Zebra, TSC and Xprinter, with CSV merge.",
+   "description": "Free barcode label software for Windows, Linux and macOS. Open source and offline: design barcode, QR and thermal labels, with bulk printing from CSV.",
    "inLanguage": "en",
    "publisher": {
     "@id": "https://usmansaif.github.io/gLabels-plus/#maintainer"
@@ -80,13 +80,16 @@
     "@id": "https://usmansaif.github.io/gLabels-plus/#website"
    },
    "about": {
-    "@id": "https://usmansaif.github.io/gLabels-plus/#software"
+    "@type": "Thing",
+    "@id": "https://usmansaif.github.io/gLabels-plus/#software",
+    "name": "gLabels Plus",
+    "url": "https://usmansaif.github.io/gLabels-plus/"
    },
    "primaryImageOfPage": {
     "@type": "ImageObject",
     "url": "https://usmansaif.github.io/gLabels-plus/images/screenshots/editor.png"
    },
-   "dateModified": "2026-12-17",
+   "dateModified": "2026-12-23",
    "author": {
     "@id": "https://usmansaif.github.io/gLabels-plus/#maintainer"
    },
@@ -107,9 +110,12 @@
     "glabels-plus"
    ],
    "description": "Free, open-source label and business card designer for Linux, Windows and macOS with barcodes, QR codes, mail merge, 1,800+ templates and thermal printer presets.",
-   "applicationCategory": "BusinessApplication",
+   "applicationCategory": [
+    "BusinessApplication",
+    "DesignApplication"
+   ],
    "applicationSubCategory": "Label design software",
-   "operatingSystem": "Linux, Windows 10, Windows 11, macOS",
+   "operatingSystem": "Windows 10, Windows 11, Linux, macOS",
    "softwareVersion": "5.1.6",
    "datePublished": "2026-11-28",
    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
@@ -159,8 +165,6 @@
     "name": "gLabels",
     "url": "https://github.com/j-evins/glabels-qt"
    },
-   "codeRepository": "https://github.com/usmansaif/gLabels-plus",
-   "programmingLanguage": "C++",
    "keywords": "free barcode label designer, open source thermal printer software, offline label maker, free BarTender alternative, ZebraDesigner alternative, Avery Design and Print offline alternative, bulk barcode generator from CSV, 4x6 shipping label software, 50x25 mm MRP barcode labels, Xprinter TSC Godex label software, Urdu Nastaliq labels, QR code labels, mail merge labels",
    "featureList": [
     "Barcodes and QR codes",
@@ -228,7 +232,7 @@
       <p class="eyebrow">Features</p>
       <h1>gLabels Plus features: free barcode and label design</h1>
       <p class="answer">gLabels Plus designs and prints labels with text, barcodes, QR codes and images, merges data from CSV files, includes over 1,800 label templates and 24 thermal printer presets, and organizes work into Projects. Every feature is free and works offline on Linux, Windows and macOS. An optional Claude chat panel can also design a label from a plain description.</p>
-      <p class="byline">By <a href="https://usmansaif.com" rel="author">Usman Saif</a>, maintainer · Updated <time datetime="2026-12-17">17 December 2026</time></p>
+      <p class="byline">By <a href="https://usmansaif.com" rel="author">Usman Saif</a>, maintainer · Updated <time datetime="2026-12-23">23 December 2026</time></p>
       <nav class="toc" aria-label="On this page">
         <a href="#highlights">Highlights</a><a href="#claude">Design with Claude</a><a href="#design">Designing</a><a href="#projects">Projects</a><a href="#products">Pages &amp; products</a><a href="#merge">Mail merge</a><a href="#printing">Printing</a><a href="#workspace">Workspace</a><a href="#shortcuts">Shortcuts</a><a href="#specs">Specs</a>
       </nav>
@@ -383,7 +387,7 @@
       <div>
         <p class="eyebrow"><span class="new-tag">New in 5.1.4</span>Design with Claude</p>
         <h2 id="claude-h">Can I design labels with AI?</h2>
-        <p class="sub">Yes. Connect Claude once in <b>Tools &gt; Connect AI &gt; Claude</b> and describe labels in plain words in the Claude chat panel. Claude works directly in gLabels Plus, so you see each change in the editor as it happens.</p>
+        <p class="sub">Yes. Connect Claude once in <b>Tools &gt; Connect AI &gt; Claude</b> and describe labels in plain words in the Claude chat panel. Claude works directly in gLabels Plus through its built-in MCP server, so you see each change in the editor as it happens.</p>
         <p class="ai-note"><b>Optional, and your choice.</b> It uses the Claude Code app installed on your computer with your own Claude account, or the Claude Desktop app. gLabels Plus has no AI service or subscription of its own. Your label goes to Claude only while you chat; everything else works offline. Included from version 5.1.4.</p>
       </div>
       <ul class="ticks">
@@ -404,6 +408,7 @@
       <section class="fgroup" id="design" aria-labelledby="design-h">
         <p class="eyebrow"><span class="n">01</span>Designing labels</p>
         <h2 id="design-h">What can I put on a label?</h2>
+        <p class="sub">You can put text, barcodes, QR codes, images, boxes, lines, ellipses and 151 built-in symbols on any label in gLabels Plus. Text can follow a curve on round labels, and Urdu prints in true Nastaliq. Rulers, smart guides, snapping and layer groups help you place everything exactly.</p>
         <ul class="ticks">
           <li><b>Text, barcodes, QR codes, images, boxes, lines and ellipses</b> on any label or card.</li>
           <li><b>Curved text</b> for round labels: choose <b>Arc (top)</b>, <b>Arc (bottom)</b>, <b>Circle</b>, <b>Rectangle</b> or <b>Wave</b> under <b>Path</b> in the Text tab, or draw a shape and use <b>Objects &gt; Put Text on Shape</b>. <b>Start angle</b> turns the words round the curve and <b>Distance from edge</b> moves them in or out.</li>
@@ -436,6 +441,7 @@
       <section class="fgroup" id="products" aria-labelledby="products-h">
         <p class="eyebrow"><span class="n">03</span>Pages and products</p>
         <h2 id="products-h">Which label sheets and sizes are supported?</h2>
+        <p class="sub">gLabels Plus includes over 1,800 label templates from more than 70 brands, including Avery, Herma, Brother and Dymo, plus 24 roll sizes for thermal printers such as Zebra, TSC, Xprinter and Godex. If your label is not listed, enter its measurements in the product template designer and save it.</p>
         <ul class="ticks">
           <li><b>Sample label library</b> with 28 ready-made designs: 4×6 shipping label, 80 mm sales receipt, A4 invoice, SKU, product, barcode, sale price, asset tag, address, bin location, carton/pallet, food date and QR code labels. Open one with <b>File &gt; New from Sample</b> or <b>Start from a sample</b> on the welcome screen.</li>
           <li><b>15 sticker labels</b> in black and white for thermal printers, up to 4″ (101.6 mm) wide: round cookie, bakery and cottage food stickers with curved text, a square bakery product label, jam jar, oval honey jar, candle, soap, coffee bag, cake box, spice jar, thank-you, handmade seal and box seal designs.</li>
@@ -451,6 +457,7 @@
       <section class="fgroup" id="merge" aria-labelledby="merge-h">
         <p class="eyebrow"><span class="n">04</span>Mail merge and variables</p>
         <h2 id="merge-h">Can I print bulk barcodes and labels from a CSV spreadsheet?</h2>
+        <p class="sub">Yes. gLabels Plus is a free bulk barcode generator for CSV data: save your Excel or Google Sheets list as CSV, connect the file, and set the barcode to one of its columns. Each row prints as its own label with its own barcode and text, and you can preview real records first.</p>
         <ul class="ticks">
           <li>Merge from <b>CSV and other text files</b>: save your Excel or Google Sheets data as CSV and each row becomes a label.</li>
           <li><b>Bulk barcodes</b>: set a barcode's data to a CSV column and every row prints with its own barcode.</li>
@@ -461,6 +468,7 @@
       <section class="fgroup" id="printing" aria-labelledby="printing-h">
         <p class="eyebrow"><span class="n">05</span>Printing</p>
         <h2 id="printing-h">What printing options are there?</h2>
+        <p class="sub">gLabels Plus prints through your normal printer driver, so it works offline with laser, inkjet and thermal label printers. You can print sheets or rolls, start on a partly used sheet, add crop marks or outlines, mirror the output, save to PDF, or print from scripts on the command line.</p>
         <ul class="ticks">
           <li><b>Sheet and continuous-roll</b> printing with a print preview.</li>
           <li><b>Click a label</b> in the preview to choose where printing starts on a partly used sheet; Shift+click to choose the last label.</li>
@@ -568,7 +576,7 @@
     <div class="footer-about">
       <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="28" height="28"><span>gLabels <b>Plus</b></span></a>
       <p>A free, open-source label and business card designer for Linux, Windows and macOS. Maintained by <a href="https://usmansaif.com" target="_blank" rel="noopener">Usman Saif</a>, built on gLabels by Jaye Evins.</p>
-      <p class="ver"><span class="dot"></span> Latest version 5.1.6 · Updated <time datetime="2026-12-17">17 December 2026</time></p>
+      <p class="ver"><span class="dot"></span> Latest version 5.1.6 · Updated <time datetime="2026-12-23">23 December 2026</time></p>
     </div>
     <nav aria-label="Product">
       <h2>Product</h2>

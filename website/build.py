@@ -28,8 +28,7 @@ RELEASES_URL = REPO_URL + "/releases"
 NAME = "gLabels Plus"
 VERSION = "5.1.6"
 RELEASE_DATE = "2026-11-28"          # ISO date of the release named by VERSION
-UPDATED = "2026-12-17"               # last content update, shown on every page
-UPDATED_HUMAN = "17 December 2026"
+UPDATED = "2026-12-23"               # last site update; a page or post can set its own "updated"
 RELEASE_TAG = "v" + VERSION          # GitHub release tag the download buttons fall back to
 PKG_VERSION = "5.1"                  # version string used in the release asset file names
 DOWNLOAD_BASE = f"{RELEASES_URL}/download/{RELEASE_TAG}/"
@@ -244,8 +243,14 @@ FAQ = [
      "Yes. If your operating system can print to the printer, gLabels Plus can. It includes 24 barcode label presets for thermal roll printers, from 30 × 15 mm to 4 × 6 inch shipping labels, and you can define your own roll sizes."),
     ("Is gLabels Plus a free alternative to BarTender, ZebraDesigner or Avery Design & Print?",
      "Yes, for designing and printing barcode, product, address and shipping labels. gLabels Plus is free and open source, works offline on Windows, Linux and macOS, needs no account, and prints to any printer your computer can print to, including Zebra, TSC, Xprinter and Godex thermal printers. Avery sheet templates are built in, so you can design Avery labels without an internet connection. It prints through the normal printer driver and does not output printer languages such as ZPL."),
+    ("Is there an offline alternative to Avery Design & Print Online?",
+     "Yes. gLabels Plus is a free desktop program that designs and prints Avery labels without an internet connection or an account. Search for the Avery part number, such as 5160, 5163 or L7160, in the product chooser, then add text, images, barcodes or a CSV mail merge and print. Your label files stay on your own computer."),
+    ("Is gLabels Plus an alternative to DYMO Connect?",
+     "Yes, if your computer can print to your label printer through its normal driver. DYMO Connect is made for DYMO printers, while gLabels Plus is not tied to one brand and also runs on Linux. It includes templates for many DYMO labels, prints on sheet and thermal roll printers, and merges data from CSV files."),
     ("Can I generate bulk barcodes from a CSV file?",
      "Yes. Add a barcode object, set its data to a column from your CSV file, and gLabels Plus prints one label per row, each with its own barcode and text. Check the records in the live merge preview before printing, or print from scripts with glabels-batch-qt."),
+    ("How do I make MRP barcode labels?",
+     "Click New label in gLabels Plus, open the Barcode labels category and choose 50 × 25 mm or 38 × 25 mm. Press T to add the product name and MRP and B to add the barcode. To print many products, connect a CSV file with name, price and barcode columns, and each row prints as its own MRP label."),
     ("Can I print Urdu labels with gLabels Plus?",
      "Yes. gLabels Plus has the Noto Nastaliq Urdu font (regular and bold) built in, so Urdu text is shaped correctly in Nastaliq style on screen, in PDF and on paper, on Linux, Windows and macOS, even if the font is not installed. Urdu, English and numbers can be mixed on the same label, merged from a CSV file and printed next to barcodes."),
     ("Can you build a customized barcode label printing solution for my business?",
@@ -274,6 +279,8 @@ FAQ = [
      "doesn't fit. Every change appears in the editor as it happens and Ctrl+Z undoes it. The chat panel docks "
      "to any side of the window. It works with Claude Code installed on your computer and your own Claude "
      "account, and you can also connect the Claude Desktop app."),
+    ("Does gLabels Plus work with Claude Code over MCP?",
+     "Yes. gLabels Plus has a built-in MCP (Model Context Protocol) server that Claude Code and the Claude Desktop app can use to design labels. Connect it once in Tools > Connect AI > Claude. Claude can then create a label, add text, barcodes and QR codes, connect CSV data, check a preview and save or export a PDF in the open gLabels Plus window."),
     ("Does the Claude feature send my labels online?",
      "Only while you use it. The Claude feature is optional and stays off until you connect it. When you chat, "
      "Claude Code sends your message and the label you are working on to Anthropic so Claude can answer, under "
@@ -292,7 +299,7 @@ FAQ = [
      "Open an issue on GitHub at github.com/usmansaif/gLabels-plus/issues. Pull requests, translations and new product templates are welcome."),
 ]
 
-FAQ_HOME = 6   # questions shown (and marked up as FAQPage) on the home page
+FAQ_HOME = 8   # questions shown (and marked up as FAQPage) on the home page
 
 NAV = [("features.html", "Features"), ("download.html", "Download"), ("whats-new.html", "What's New"),
        ("blog.html", "Blog"), ("faq.html", "FAQ"), ("donate.html", "Donate")]
@@ -300,38 +307,38 @@ NAV = [("features.html", "Features"), ("download.html", "Download"), ("whats-new
 # Blog posts, newest first. The body of each lives in website/posts/<slug>.html.
 # keywords: the searches the post is written to answer (from Google Keyword Planner).
 BLOG = [
-    dict(slug="free-label-printing-software", date="2026-12-17", read=7,
-         title="Free Label Printing Software: Design and Print Labels Offline",
+    dict(slug="free-label-printing-software", date="2026-12-17", updated="2026-12-23", read=7,
+         title="Free Label Printing Software: Design & Print Offline",
          h1="Free label printing software that works offline",
          description="Looking for free label printing software? Compare what to look for and design address, product, Avery sheet and thermal labels offline with gLabels Plus.",
          keywords="free label printing software, free label software, label design software, label maker software, avery label software"),
-    dict(slug="thermal-printer-label-software", date="2026-12-14", read=7,
-         title="Label Software for Thermal Printers: TSC, Xprinter, Godex and Zebra",
+    dict(slug="thermal-printer-label-software", date="2026-12-14", updated="2026-12-23", read=7,
+         title="Thermal Label Software for Xprinter, TSC, Godex & Zebra",
          h1="Label software for TSC, Xprinter, Godex and Zebra thermal printers",
-         description="Free label software for thermal printers: set up TSC, Xprinter, Godex and Zebra roll labels, pick the right size, and print sharp barcodes from Windows, Linux or Mac.",
+         description="Free thermal label printing software that works offline. Set up Xprinter, TSC, Godex and Zebra rolls and print sharp barcodes on Windows, Linux or Mac.",
          keywords="thermal printer software, label software for thermal printer, tsc label software, xprinter software, godex software, thermal label software"),
-    dict(slug="barcode-maker", date="2026-12-11", read=6,
+    dict(slug="barcode-maker", date="2026-12-11", updated="2026-12-23", read=6,
          title="Barcode Maker: How to Make and Print Barcode Labels for Free",
          h1="How to make and print barcode labels for free",
-         description="Use a free barcode maker to create Code 128, EAN-13, UPC-A and QR code labels, choose the right barcode type, and print them on sheets or a thermal printer.",
+         description="Free barcode maker for Code 128, EAN-13, UPC-A and QR code labels. Choose the right barcode type and print on label sheets or a thermal printer.",
          keywords="barcode maker, barcode generator software, barcode label design software, generate bar code, barcode labels"),
     dict(slug="print-labels-from-excel", date="2026-12-08", read=6,
          title="How to Print Labels from Excel, with Barcodes (Free)",
          h1="How to print labels from Excel, with barcodes",
          description="Print labels from an Excel spreadsheet step by step: save as CSV, merge names, prices and barcodes into a label, preview every row and print, free.",
          keywords="print labels from excel, mail merge labels, barcode labels from excel, excel to barcode labels"),
-    dict(slug="zebra-label-software", date="2026-12-04", read=6,
+    dict(slug="zebra-label-software", date="2026-12-04", updated="2026-12-23", read=6,
          title="Zebra Label Software: A Free ZebraDesigner Alternative",
          h1="Zebra label software: a free ZebraDesigner alternative",
          description="Design and print Zebra labels without a paid licence. How gLabels Plus compares with ZebraDesigner, and how to set up 4×6 and 50×25 mm Zebra labels.",
          keywords="zebra designer, zebra label software, zebra label printer software, zebradesigner alternative"),
-    dict(slug="free-bartender-alternative", date="2026-12-01", read=7,
-         title="Free BarTender Alternative for Barcode Labels (Windows, Linux, Mac)",
+    dict(slug="free-bartender-alternative", date="2026-12-01", updated="2026-12-23", read=7,
+         title="Free BarTender Alternative for Windows, Linux & Mac",
          h1="A free BarTender alternative for barcode labels",
-         description="Looking for a free BarTender alternative? gLabels Plus designs barcode, product and shipping labels with CSV merge on Windows, Linux and macOS, with no licence fee.",
+         description="Free, open-source BarTender alternative: design barcode, product and shipping labels with CSV merge on Windows, Linux and macOS. No licence fee.",
          keywords="bartender alternative, free bartender alternative, bartender software, nicelabel alternative"),
-    dict(slug="free-barcode-label-software", date="2026-11-27", read=8,
-         title="Free Barcode Label Software for Windows, Linux and Mac (2026)",
+    dict(slug="free-barcode-label-software", date="2026-11-27", updated="2026-12-23", read=8,
+         title="Free Barcode Label Software for Windows, Linux & Mac (2026)",
          h1="Free barcode label software for Windows, Linux and Mac",
          description="The barcode software buyer's checklist and a free, open-source pick: design, generate and print barcode labels on any printer with gLabels Plus.",
          keywords="barcode software, free barcode software, barcode label software, barcode printing software, barcode label printing software, open source barcode software"),
@@ -349,7 +356,7 @@ PAGES = {
     "index": dict(
         file="index.html", label="Home",
         title="gLabels Plus: Free Barcode Label Software & Label Designer",
-        description="Free, open-source barcode label software for Windows, Linux and macOS. Design and print barcode, QR and thermal labels for Zebra, TSC and Xprinter, with CSV merge.",
+        description="Free barcode label software for Windows, Linux and macOS. Open source and offline: design barcode, QR and thermal labels, with bulk printing from CSV.",
     ),
     "features": dict(
         file="features.html", label="Features",
@@ -358,16 +365,16 @@ PAGES = {
     ),
     "download": dict(
         file="download.html", label="Download",
-        title=f"Download gLabels Plus {VERSION} Free for Linux, Windows and macOS",
+        title=f"Download gLabels Plus {VERSION} Free: Windows, Linux & macOS",
         description=f"Download gLabels Plus {VERSION} free: AppImage, .deb and .rpm for Linux, installer and portable .zip for Windows, .dmg for macOS, or build from source.",
     ),
     "whats-new": dict(
         file="whats-new.html", label="What's New",
         title=f"What's New in gLabels Plus {VERSION}: Release Notes",
-        description=f"gLabels Plus {VERSION} release notes: sample label library, single-key tool shortcuts, quick font search, Projects, page selector, 24 thermal barcode label sizes, splash screen and more.",
+        description=f"gLabels Plus {VERSION} release notes: design labels with Claude, resize groups, symbols, curved text, sample labels, Projects and 24 thermal label sizes.",
     ),
     "barcode-labels": dict(
-        file="barcode-labels.html", label="Barcode Labels",
+        file="barcode-labels.html", label="Barcode Labels", updated="2026-12-17",
         title="Barcode Label Sizes for Thermal Printers | gLabels Plus",
         description="24 free barcode label templates for Zebra, TSC, Xprinter and Godex thermal printers, from 30 × 15 mm and 50 × 25 mm to 4 × 6 inch shipping labels.",
     ),
@@ -382,7 +389,7 @@ PAGES = {
         description="Is gLabels Plus free? Does it print Avery and Zebra labels, barcodes, QR codes and mail merge from Excel? Answers to the most common questions.",
     ),
     "donate": dict(
-        file="donate.html", label="Donate",
+        file="donate.html", label="Donate", updated="2026-12-17",
         title="Support gLabels Plus: Donate or Sponsor a Feature",
         description="gLabels Plus is free and open source. Support it by donating, sponsoring a feature, starring it on GitHub or contributing templates and translations.",
     ),
@@ -591,6 +598,11 @@ def human_date(iso):
     return f"{int(d)} {months[int(m) - 1]} {y}"
 
 
+def page_updated(page):
+    """ISO date a page or post last changed: its own "updated", a post's date, or the site date."""
+    return page.get("updated") or page.get("date") or UPDATED
+
+
 def post_card(post):
     return (f'        <article class="card post-card">\n'
             f'          <p class="post-meta"><time datetime="{post["date"]}">{human_date(post["date"])}</time> · {post["read"]} min read</p>\n'
@@ -620,8 +632,7 @@ PLACEHOLDERS = {
     "{{claude_tag}}": lambda: CLAUDE_TAG,
     "{{claude_when}}": lambda: CLAUDE_WHEN,
     "{{release_date}}": lambda: RELEASE_DATE,
-    "{{updated}}": lambda: UPDATED,
-    "{{updated_human}}": lambda: UPDATED_HUMAN,
+    "{{release_date_human}}": lambda: human_date(RELEASE_DATE),
     "{{releases_url}}": lambda: RELEASES_URL,
     "{{repo_url}}": lambda: REPO_URL,
     "{{release_tag}}": lambda: RELEASE_TAG,
@@ -641,9 +652,9 @@ def software_app(extra=None):
         "name": NAME,
         "alternateName": ["gLabels+", "glabels-plus"],
         "description": "Free, open-source label and business card designer for Linux, Windows and macOS with barcodes, QR codes, mail merge, 1,800+ templates and thermal printer presets.",
-        "applicationCategory": "BusinessApplication",
+        "applicationCategory": ["BusinessApplication", "DesignApplication"],
         "applicationSubCategory": "Label design software",
-        "operatingSystem": "Linux, Windows 10, Windows 11, macOS",
+        "operatingSystem": "Windows 10, Windows 11, Linux, macOS",
         "softwareVersion": VERSION,
         "datePublished": RELEASE_DATE,
         "license": "https://www.gnu.org/licenses/gpl-3.0.html",
@@ -663,8 +674,6 @@ def software_app(extra=None):
         "contributor": {"@type": "Person", "name": "Jaye Evins"},
         "isBasedOn": {"@type": "SoftwareApplication", "name": "gLabels",
                       "url": "https://github.com/j-evins/glabels-qt"},
-        "codeRepository": REPO_URL,
-        "programmingLanguage": "C++",
         "keywords": "free barcode label designer, open source thermal printer software, offline label maker, free BarTender alternative, ZebraDesigner alternative, Avery Design and Print offline alternative, bulk barcode generator from CSV, 4x6 shipping label software, 50x25 mm MRP barcode labels, Xprinter TSC Godex label software, Urdu Nastaliq labels, QR code labels, mail merge labels",
         "featureList": [
             "Barcodes and QR codes", "Bulk barcodes from CSV with live merge preview",
@@ -688,6 +697,12 @@ def software_app(extra=None):
     return data
 
 
+# Short nodes for things described in full on another page, so every page's graph stands on its own.
+ABOUT_SOFTWARE = {"@type": "Thing", "@id": SITE_URL + "#software", "name": NAME, "url": SITE_URL}
+BLOG_NODE = {"@type": "Blog", "@id": SITE_URL + "blog.html#blog", "name": PAGES["blog"]["title"],
+             "url": SITE_URL + "blog.html"}
+
+
 def breadcrumb(page):
     items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL}]
     if page.get("slug"):
@@ -702,9 +717,9 @@ def webpage(page, kind="WebPage"):
     return {
         "@type": kind, "@id": url + "#webpage", "url": url, "name": page["title"],
         "description": page["description"], "inLanguage": "en",
-        "isPartOf": {"@id": SITE_URL + "#website"}, "about": {"@id": SITE_URL + "#software"},
+        "isPartOf": {"@id": SITE_URL + "#website"}, "about": ABOUT_SOFTWARE,
         "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMAGE},
-        "dateModified": UPDATED, "author": {"@id": MAINTAINER["@id"]},
+        "dateModified": page_updated(page), "author": {"@id": MAINTAINER["@id"]},
         "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".answer", "h1"]},
     }
 
@@ -719,8 +734,9 @@ def schema_for(key, page):
         {"@type": "WebSite", "@id": SITE_URL + "#website", "url": SITE_URL, "name": NAME,
          "description": PAGES["index"]["description"], "inLanguage": "en", "publisher": {"@id": MAINTAINER["@id"]}},
         MAINTAINER,
-        breadcrumb(page),
     ]
+    if key != "index":          # a breadcrumb trail needs at least two items
+        graph.append(breadcrumb(page))
     if key == "index":
         graph += [webpage(page), software_app(), faq_schema(FAQ[:FAQ_HOME])]
     elif key == "features":
@@ -740,9 +756,9 @@ def schema_for(key, page):
         graph += [webpage(page), {
             "@type": "TechArticle", "@id": SITE_URL + "whats-new.html#article",
             "headline": f"What's new in {NAME} {VERSION}", "description": page["description"],
-            "datePublished": RELEASE_DATE, "dateModified": UPDATED, "inLanguage": "en",
+            "datePublished": RELEASE_DATE, "dateModified": page_updated(page), "inLanguage": "en",
             "author": {"@id": MAINTAINER["@id"]}, "publisher": {"@id": MAINTAINER["@id"]},
-            "image": OG_IMAGE, "about": {"@id": SITE_URL + "#software"},
+            "image": OG_IMAGE, "about": ABOUT_SOFTWARE,
             "mainEntityOfPage": SITE_URL + "whats-new.html"}]
     elif key == "barcode-labels":
         graph += [webpage(page), {
@@ -761,18 +777,20 @@ def schema_for(key, page):
         graph += [webpage(page, "WebPage"), faq_schema(FAQ)]
     elif key == "blog":
         graph += [webpage(page, "CollectionPage"), {
-            "@type": "Blog", "@id": SITE_URL + "blog.html#blog", "name": page["title"],
-            "url": SITE_URL + "blog.html", "publisher": {"@id": MAINTAINER["@id"]},
-            "blogPost": [{"@id": SITE_URL + p["file"] + "#article"} for p in BLOG]}]
+            **BLOG_NODE, "publisher": {"@id": MAINTAINER["@id"]},
+            "blogPost": [{"@type": "BlogPosting", "@id": SITE_URL + p["file"] + "#article", "headline": p["title"],
+                          "url": SITE_URL + p["file"], "datePublished": p["date"],
+                          "dateModified": page_updated(p), "image": OG_IMAGE,
+                          "author": {"@id": MAINTAINER["@id"]}} for p in BLOG]}]
     elif key == "post":
         url = SITE_URL + page["file"]
-        graph += [webpage(page) | {"dateModified": page["date"], "datePublished": page["date"]}, {
+        graph += [webpage(page) | {"datePublished": page["date"]}, {
             "@type": "BlogPosting", "@id": url + "#article", "headline": page["title"],
             "description": page["description"], "keywords": page["keywords"],
-            "datePublished": page["date"], "dateModified": page["date"], "inLanguage": "en",
+            "datePublished": page["date"], "dateModified": page_updated(page), "inLanguage": "en",
             "author": {"@id": MAINTAINER["@id"]}, "publisher": {"@id": MAINTAINER["@id"]},
-            "image": OG_IMAGE, "about": {"@id": SITE_URL + "#software"},
-            "isPartOf": {"@id": SITE_URL + "blog.html#blog"}, "mainEntityOfPage": url},
+            "image": OG_IMAGE, "about": ABOUT_SOFTWARE,
+            "isPartOf": BLOG_NODE, "mainEntityOfPage": url},
             software_app()]
     elif key == "donate":
         graph += [webpage(page)]
@@ -837,7 +855,7 @@ def footer():
     <div class="footer-about">
       <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="28" height="28"><span>gLabels <b>Plus</b></span></a>
       <p>A free, open-source label and business card designer for Linux, Windows and macOS. Maintained by <a href="https://usmansaif.com" target="_blank" rel="noopener">Usman Saif</a>, built on gLabels by Jaye Evins.</p>
-      <p class="ver"><span class="dot"></span> Latest version {VERSION} · Updated <time datetime="{UPDATED}">{UPDATED_HUMAN}</time></p>
+      <p class="ver"><span class="dot"></span> Latest version {VERSION} · Updated <time datetime="{UPDATED}">{human_date(UPDATED)}</time></p>
     </div>
     <nav aria-label="Product">
       <h2>Product</h2>
@@ -900,7 +918,7 @@ def head(key, page):
   <link rel="sitemap" type="application/xml" href="sitemap.xml">
   <link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
   <meta property="og:type" content="{"article" if key in ("whats-new", "post") else "website"}">
-{f'  <meta property="article:published_time" content="{page["date"]}">' + chr(10) if key == "post" else ""}
+{f'  <meta property="article:published_time" content="{page["date"]}">' + chr(10) + f'  <meta property="article:modified_time" content="{page_updated(page)}">' + chr(10) if key == "post" else ""}
   <meta property="og:site_name" content="{NAME}">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="{esc(page["title"])}">
@@ -939,6 +957,8 @@ def up_one_level(page_html):
 
 
 def render(key, page, body):
+    body = (body.replace("{{updated_human}}", human_date(page_updated(page)))
+                .replace("{{updated}}", page_updated(page)))
     for token, fn in PLACEHOLDERS.items():
         if token in body:
             body = body.replace(token, fn())
@@ -959,11 +979,13 @@ def post_body(post):
     """Wrap a blog post's own HTML (website/posts/<slug>.html) with its hero, byline and related posts."""
     text = (ROOT / "posts" / (post["slug"] + ".html")).read_text(encoding="utf-8")
     related = [p for p in BLOG if p is not post][:3]
+    changed = page_updated(post)
+    updated = (f' · Updated <time datetime="{changed}">{human_date(changed)}</time>' if changed != post["date"] else "")
     return f'''  <section class="page-hero">
     <div class="wrap narrow">
       <p class="eyebrow">Guide</p>
       <h1>{esc(post["h1"])}</h1>
-      <p class="byline">By <a href="https://usmansaif.com" rel="author">Usman Saif</a>, maintainer of gLabels Plus · <time datetime="{post["date"]}">{human_date(post["date"])}</time> · {post["read"]} min read</p>
+      <p class="byline">By <a href="https://usmansaif.com" rel="author">Usman Saif</a>, maintainer of gLabels Plus · <time datetime="{post["date"]}">{human_date(post["date"])}</time>{updated} · {post["read"]} min read</p>
     </div>
   </section>
 
@@ -993,10 +1015,10 @@ def sitemap():
     urls = []
     for key, page in PAGES.items():
         loc = SITE_URL + ("" if page["file"] == "index.html" else page["file"])
-        lastmod = BLOG[0]["date"] if key == "blog" else UPDATED
+        lastmod = page_updated(page)
         urls.append(f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lastmod}</lastmod>\n    <priority>{prio[key]}</priority>\n  </url>")
     for post in BLOG:
-        urls.append(f"  <url>\n    <loc>{SITE_URL}{post['file']}</loc>\n    <lastmod>{post['date']}</lastmod>\n    <priority>0.8</priority>\n  </url>")
+        urls.append(f"  <url>\n    <loc>{SITE_URL}{post['file']}</loc>\n    <lastmod>{page_updated(post)}</lastmod>\n    <priority>0.8</priority>\n  </url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
 
