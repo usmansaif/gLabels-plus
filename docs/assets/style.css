@@ -645,3 +645,7 @@ td:nth-child(2) { color: var(--muted); font-variant-numeric: tabular-nums; }
 .post-card h3 a { color: var(--text); text-decoration: none; }
 .post-card h3 a:hover { color: var(--accent); }
 .post-meta { color: var(--muted); font-size: .85rem; margin: 0 0 8px !important; }
+
+/* Footer contrast: the footer is dark in both themes */
+.site-footer .brand b { color: #fb8b55; }
+.footer-about p a { text-decoration: underline; text-underline-offset: 2px; }
