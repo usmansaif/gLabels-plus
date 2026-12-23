@@ -312,7 +312,7 @@ BLOG = [
          h1="Free label printing software that works offline",
          description="Looking for free label printing software? Compare what to look for and design address, product, Avery sheet and thermal labels offline with gLabels Plus.",
          keywords="free label printing software, free label software, label design software, label maker software, avery label software"),
-    dict(slug="thermal-printer-label-software", date="2026-12-14", updated="2026-12-23", read=7,
+    dict(slug="thermal-printer-label-software", date="2026-12-14", updated="2026-12-23", read=6,
          title="Thermal Label Software for Xprinter, TSC, Godex & Zebra",
          h1="Label software for TSC, Xprinter, Godex and Zebra thermal printers",
          description="Free thermal label printing software that works offline. Set up Xprinter, TSC, Godex and Zebra rolls and print sharp barcodes on Windows, Linux or Mac.",
@@ -332,7 +332,7 @@ BLOG = [
          h1="Zebra label software: a free ZebraDesigner alternative",
          description="Design and print Zebra labels without a paid licence. How gLabels Plus compares with ZebraDesigner, and how to set up 4×6 and 50×25 mm Zebra labels.",
          keywords="zebra designer, zebra label software, zebra label printer software, zebradesigner alternative"),
-    dict(slug="free-bartender-alternative", date="2026-12-01", updated="2026-12-23", read=7,
+    dict(slug="free-bartender-alternative", date="2026-12-01", updated="2026-12-23", read=6,
          title="Free BarTender Alternative for Windows, Linux & Mac",
          h1="A free BarTender alternative for barcode labels",
          description="Free, open-source BarTender alternative: design barcode, product and shipping labels with CSV merge on Windows, Linux and macOS. No licence fee.",
@@ -490,8 +490,8 @@ def whats_new_teaser():
 COMPARE_COLS = ["gLabels Plus", "gLabels (original)", "BarTender", "ZebraDesigner",
                 "Avery Design &amp; Print Online", "DYMO Connect"]
 COMPARE_ROWS = [
-    ("Price", ["Free", "Free", "Paid licence", "Free Essentials, paid Professional", "Free", "Free"]),
-    ("Platforms", ["Windows, Linux, macOS", "Linux (Windows test builds)", "Windows", "Windows",
+    ("Price", ["Free", "Free", "Annual licence", "Free Essentials, paid Professional", "Free", "Free"]),
+    ("Platforms", ["Windows, Linux, macOS", "Linux (Windows test builds)", "Windows (Cloud: browser)", "Windows",
                    "Web browser", "Windows, macOS"]),
     ("Works offline", [True, True, True, True, False, True]),
     ("Open source", [(True, "GPL v3"), (True, "GPL"), False, False, False, False]),
@@ -1029,7 +1029,7 @@ def image_sitemap():
     urls = []
     for page in list(PAGES.values()) + BLOG:
         loc = SITE_URL + ("" if page["file"] == "index.html" else page["file"])
-        html_text = (OUT / page["file"]).read_text(encoding="utf-8")
+        html_text = (OUT / page["file"]).read_text(encoding="utf-8").replace('src="../', 'src="')
         seen = []
         for src in re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', html_text):
             if not src.startswith("images/") or src in seen:   # content images only, not the site logo

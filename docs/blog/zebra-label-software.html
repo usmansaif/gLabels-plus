@@ -283,19 +283,36 @@
       <h2>ZebraDesigner vs gLabels Plus</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th scope="col">Feature</th><th scope="col">gLabels Plus</th><th scope="col">ZebraDesigner</th></tr></thead>
+          <thead><tr><th scope="col">Feature</th><th scope="col">gLabels Plus</th><th scope="col">ZebraDesigner Essentials</th><th scope="col">ZebraDesigner Professional</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Price</th><td>Free</td><td>Free Essentials, paid Professional</td></tr>
-            <tr><th scope="row">Platforms</th><td>Windows, Linux, macOS</td><td>Windows</td></tr>
-            <tr><th scope="row">Printers</th><td>Any printer, including Zebra</td><td>Zebra only</td></tr>
-            <tr><th scope="row">Labels from CSV / spreadsheet</th><td>Yes</td><td>Professional only</td></tr>
-            <tr><th scope="row">Output</th><td>Through the printer driver</td><td>ZPL to the printer</td></tr>
+            <tr><th scope="row">Price</th><td>Free, open source</td><td>Free</td><td>Paid, one-time licence key</td></tr>
+            <tr><th scope="row">Platforms</th><td>Windows, Linux, macOS</td><td>Windows</td><td>Windows</td></tr>
+            <tr><th scope="row">Printers</th><td>Any printer, including Zebra</td><td>Zebra only</td><td>Zebra only</td></tr>
+            <tr><th scope="row">Labels from CSV / spreadsheet</th><td>Yes</td><td>No</td><td>Yes</td></tr>
+            <tr><th scope="row">Output</th><td>Through the printer driver</td><td>ZPL to the printer</td><td>ZPL to the printer</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>Which one should you use?</h2>
+      <ul>
+        <li><b>ZebraDesigner Essentials</b> suits a Windows computer with a Zebra printer and labels whose text rarely changes.</li>
+        <li><b>ZebraDesigner Professional</b> suits labels that need Zebra-specific printer features together with a data file. Zebra offers a 30-day trial.</li>
+        <li><b>gLabels Plus</b> suits printing from a spreadsheet without paying, working on a Mac or Linux, or using Zebra alongside other printer brands.</li>
+      </ul>
+
       <h2>Can I design Zebra labels on a Mac or Linux?</h2>
       <p>Yes. ZebraDesigner runs only on Windows, but gLabels Plus runs on macOS, Linux and Windows and prints to any Zebra printer that is set up on the computer. Choose a roll size such as 4×6 inch or 50 × 25 mm, add text and barcodes, and print through the normal system driver, without paying for a licence.</p>
+
+      <h3>Add a Zebra printer on macOS or Linux</h3>
+      <p>Zebra's own guidance is to use CUPS, the printing system built into macOS and included with most Linux distributions, so there is usually no Zebra driver to download.</p>
+      <ol>
+        <li>Connect the printer by USB or network and turn it on.</li>
+        <li>Add it in your system's printer settings, or on the CUPS page at <code>localhost:631</code>. That page may need to be enabled first on a Mac.</li>
+        <li>CUPS lists Zebra drivers by printer language, not by model. Choose the <b>ZPL</b> driver for most current printers; older models may need EPL or CPCL, which the printer's manual will tell you.</li>
+        <li>Set the label size in the printer's default options and print a test page.</li>
+      </ol>
+      <p>Zebra describes the steps in <a href="https://supportcommunity.zebra.com/articles/en_US/Knowledge/Install-CUPS-driver-for-Zebra-Printer-in-Mac-OS" target="_blank" rel="noopener">its CUPS guide for macOS</a>.</p>
 
       <h2>Set up a Zebra label in gLabels Plus</h2>
       <ol>
@@ -305,6 +322,7 @@
         <li>Add a barcode with <kbd>B</kbd> and text with <kbd>T</kbd>, or start from a sample with <b>File &gt; New from Sample</b>.</li>
         <li>Print one label first and check that it starts at the top edge of the label. If it drifts, calibrate the printer's media sensor and check the driver size again.</li>
       </ol>
+      <figure><img src="../images/features/thermal-presets.webp" alt="gLabels Plus product chooser showing barcode label roll sizes for thermal printers" width="640" height="400" loading="lazy" decoding="async"><figcaption>Thermal roll sizes in the <b>Barcode labels</b> category of the product chooser.</figcaption></figure>
       <p>The full list of roll sizes, in millimetres and inches, is on the <a href="../barcode-labels.html">barcode label sizes page</a>.</p>
 
       <h2>Tips for sharp barcodes on Zebra printers</h2>
@@ -317,10 +335,25 @@
       </ul>
 
       <h2>Printing many Zebra labels from a list</h2>
-      <p>This is the job ZebraDesigner Essentials can't do. In gLabels Plus, connect a CSV file of your products, set the barcode to a column and print: each row becomes a label. See <a href="../blog/print-labels-from-excel.html">How to print labels from Excel, with barcodes</a> for the steps.</p>
+      <p>This is the job ZebraDesigner Essentials can't do. In gLabels Plus, each row of a CSV file becomes a label:</p>
+      <ol>
+        <li>Give each column a heading in the first row, such as <i>SKU</i>, <i>NAME</i> and <i>PRICE</i>, and save the sheet as CSV.</li>
+        <li>Open the <b>Merge</b> page, choose a CSV format with keys on line 1, and pick your file.</li>
+        <li>Select the barcode and insert the <i>SKU</i> field as its data, then insert <i>NAME</i> and <i>PRICE</i> into text objects.</li>
+        <li>Preview real records on the label, untick any rows you don't need, and print. <b>Copies</b> sets how many labels each row gets.</li>
+      </ol>
+      <p>See <a href="../blog/print-labels-from-excel.html">How to print labels from Excel, with barcodes</a> for more detail.</p>
 
       <h2>What gLabels Plus does not do</h2>
       <p>It does not write ZPL, so features that only exist as printer commands, such as RFID encoding or storing formats in the printer's memory, still need Zebra's tools. For designing and printing barcode, shipping and product labels, the driver route works on every Zebra printer with a driver.</p>
+      <h2>Common questions</h2>
+      <h3>Is ZebraDesigner free?</h3>
+      <p>ZebraDesigner Essentials is free and needs no licence key. ZebraDesigner Professional, which adds spreadsheet and database connections, needs a paid licence key after a 30-day trial.</p>
+      <h3>Can gLabels Plus open ZebraDesigner label files?</h3>
+      <p>No. Pick the same label size and rebuild the design; for most labels that means one barcode and a few lines of text.</p>
+      <h3>Does it work with 300 dpi Zebra printers?</h3>
+      <p>Yes. Resolution is handled by the printer driver, so select the right one there. The label design itself is measured in millimetres or inches and does not change.</p>
+
       <p>Using other thermal printers too? Read <a href="../blog/thermal-printer-label-software.html">Label software for TSC, Xprinter, Godex and Zebra thermal printers</a>.</p>
       <p class="post-cta"><a class="btn btn-primary" href="../download.html">Download gLabels Plus free</a> <a class="btn btn-ghost" href="../features.html">See all features</a></p>
     </div>
@@ -336,7 +369,7 @@
           <p>Looking for free label printing software? Compare what to look for and design address, product, Avery sheet and thermal labels offline with gLabels Plus.</p>
         </article>
         <article class="card post-card">
-          <p class="post-meta"><time datetime="2026-12-14">14 December 2026</time> · 7 min read</p>
+          <p class="post-meta"><time datetime="2026-12-14">14 December 2026</time> · 6 min read</p>
           <h3><a href="../blog/thermal-printer-label-software.html">Thermal Label Software for Xprinter, TSC, Godex &amp; Zebra</a></h3>
           <p>Free thermal label printing software that works offline. Set up Xprinter, TSC, Godex and Zebra rolls and print sharp barcodes on Windows, Linux or Mac.</p>
         </article>

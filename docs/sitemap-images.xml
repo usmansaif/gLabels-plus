@@ -81,4 +81,22 @@
       <image:loc>https://usmansaif.github.io/gLabels-plus/images/features/command-line.webp</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://usmansaif.github.io/gLabels-plus/blog/thermal-printer-label-software.html</loc>
+    <image:image>
+      <image:loc>https://usmansaif.github.io/gLabels-plus/images/features/thermal-presets.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://usmansaif.github.io/gLabels-plus/blog/zebra-label-software.html</loc>
+    <image:image>
+      <image:loc>https://usmansaif.github.io/gLabels-plus/images/features/thermal-presets.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://usmansaif.github.io/gLabels-plus/blog/free-bartender-alternative.html</loc>
+    <image:image>
+      <image:loc>https://usmansaif.github.io/gLabels-plus/images/features/printing.webp</image:loc>
+    </image:image>
+  </url>
 </urlset>

@@ -21,7 +21,22 @@
         <li><b>60 × 40 mm</b> and <b>76 × 51 mm</b>: warehouse and inventory labels</li>
         <li><b>100 × 150 mm (4 × 6 in)</b>: courier and shipping labels</li>
       </ul>
+      <figure><img src="images/features/thermal-presets.webp" alt="gLabels Plus product chooser showing barcode label roll sizes for thermal printers" width="640" height="400" loading="lazy" decoding="async"><figcaption>Thermal roll sizes in the <b>Barcode labels</b> category of the product chooser.</figcaption></figure>
       <p>All 24 sizes are drawn to scale on the <a href="barcode-labels.html">barcode label sizes page</a>. If your roll isn't listed, measure it and create it in the product template designer.</p>
+
+      <h3>Which label size do I need?</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">What you are labelling</th><th scope="col">Size to try first</th><th scope="col">Room for</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Jewelry and very small items</th><td>30 × 15 mm</td><td>Price or a short code</td></tr>
+            <tr><th scope="row">Retail products and MRP</th><td>50 × 25 mm</td><td>Name, price and one barcode</td></tr>
+            <tr><th scope="row">Assets and small stock</th><td>40 × 30 mm</td><td>QR code and an ID</td></tr>
+            <tr><th scope="row">Cartons and inventory</th><td>102 × 50 mm</td><td>Large barcode and several lines</td></tr>
+            <tr><th scope="row">Courier parcels</th><td>100 × 150 mm (4 × 6 in)</td><td>Addresses, tracking barcode, QR code</td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2>Brand notes</h2>
       <h3>TSC</h3>
@@ -33,6 +48,22 @@
       <h3>Zebra</h3>
       <p>See <a href="blog/zebra-label-software.html">Zebra label software: a free ZebraDesigner alternative</a> for Zebra-specific tips.</p>
 
+      <h2>Why is my thermal printer skipping labels or printing faintly?</h2>
+      <p>Most thermal label problems come from the driver settings or the label sensor, not from the design. Check that the size in the driver matches the roll and the label in gLabels Plus, calibrate the sensor, then adjust darkness and speed. Print a single label after each change so you can see what helped.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Problem</th><th scope="col">Likely cause</th><th scope="col">What to do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Skips every other label</th><td>Driver size is longer than the label</td><td>Set the exact size and gap, then calibrate</td></tr>
+            <tr><th scope="row">Print drifts down the roll</th><td>Sensor is not finding the gap</td><td>Calibrate; check gap or black mark is selected</td></tr>
+            <tr><th scope="row">Faint or patchy print</th><td>Darkness too low, speed too high or dirty head</td><td>Raise darkness, lower speed, clean the print head</td></tr>
+            <tr><th scope="row">Blank labels</th><td>Wrong print method or roll loaded upside down</td><td>Match direct thermal or transfer; turn the roll over</td></tr>
+            <tr><th scope="row">Barcode won't scan</th><td>Bars too narrow or smudged</td><td>Make the barcode wider, then lower darkness</td></tr>
+            <tr><th scope="row">Label printed small or cut off</th><td>Scaling, or a sheet size such as A4 is selected</td><td>Print at 100% on the label's own size</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <h2>Design for thermal printing</h2>
       <ul>
         <li><b>Black and white only.</b> Thermal printers can't print grey, so photos and gradients turn into dots. Use solid shapes and line drawings.</li>
@@ -43,3 +74,14 @@
 
       <h2>Work out your label and ribbon cost</h2>
       <p><b>Tools &gt; Ribbon &amp; Label Cost Estimator</b> tells you how many rolls and ribbons a job needs and the cost per label, in any currency. Direct thermal jobs leave the ribbon out.</p>
+
+      <h2>Common questions</h2>
+      <h3>Do I need to learn ZPL or TSPL?</h3>
+      <p>No. The printer driver turns your design into the printer's own language.</p>
+      <h3>Can I print different barcodes on every label?</h3>
+      <p>Yes. Connect a CSV file and each row prints as its own label, or use a counter for serial numbers. See <a href="blog/print-labels-from-excel.html">How to print labels from Excel</a>.</p>
+      <h3>Will my labels work if I change printer?</h3>
+      <p>Yes. Labels are not tied to a printer brand. Install the new driver, set the same label size and print.</p>
+      <h3>Can I print from a Mac or Linux?</h3>
+      <p>gLabels Plus runs on both. Before you buy a printer, check that its maker offers a macOS or Linux (CUPS) driver for that model.</p>
+      <p>Moving from paid software? See the <a href="blog/free-bartender-alternative.html">free BarTender alternative</a> guide.</p>

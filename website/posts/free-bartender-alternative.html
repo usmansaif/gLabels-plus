@@ -1,14 +1,14 @@
       <p class="answer">gLabels Plus is a free, open-source alternative to BarTender for designing and printing barcode, product, address and shipping labels. It runs on Windows, Linux and macOS, merges data from CSV files so every row prints with its own barcode, and prints to any printer your computer can use, including Zebra, TSC, Xprinter and Godex thermal printers.</p>
 
-      <p>BarTender is a capable label suite, but it is sold per licence and runs on Windows. If you are a small business, a workshop or a team that only needs to design labels and print them from a spreadsheet, you may be paying for features you never open. Below is an honest look at where a free tool can replace it and where it cannot.</p>
+      <p>BarTender is a capable label suite, but it is sold as an annual licence and its desktop app runs on Windows. If you are a small business, a workshop or a team that only needs to design labels and print them from a spreadsheet, you may be paying for features you never open. Below is an honest look at where a free tool can replace it and where it cannot.</p>
 
       <h2>BarTender vs gLabels Plus at a glance</h2>
       <div class="table-wrap">
         <table>
           <thead><tr><th scope="col">Feature</th><th scope="col">gLabels Plus</th><th scope="col">BarTender</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Price</th><td>Free, open source (GPL v3)</td><td>Paid licence</td></tr>
-            <tr><th scope="row">Platforms</th><td>Windows, Linux, macOS</td><td>Windows</td></tr>
+            <tr><th scope="row">Price</th><td>Free, open source (GPL v3)</td><td>Annual licence</td></tr>
+            <tr><th scope="row">Platforms</th><td>Windows, Linux, macOS</td><td>Windows (BarTender Cloud runs in a browser)</td></tr>
             <tr><th scope="row">Works offline</th><td>Yes</td><td>Yes</td></tr>
             <tr><th scope="row">Barcodes and QR codes</th><td>Yes</td><td>Yes</td></tr>
             <tr><th scope="row">Labels from CSV / spreadsheet</th><td>Yes, with live preview</td><td>Yes</td></tr>
@@ -19,6 +19,10 @@
           </tbody>
         </table>
       </div>
+
+      <h2>How much does BarTender cost compared with gLabels Plus?</h2>
+      <p>gLabels Plus costs nothing: there is no licence, subscription, print limit or paid edition, and business use is included. BarTender is sold on annual agreements. In December 2026 its <a href="https://www.bartendersoftware.com/buy/" target="_blank" rel="noopener">pricing page</a> listed the Starter edition from US$199 a year for one user, with higher editions costing more.</p>
+      <p>Licence cost is only part of the decision. Allow for the time it takes to rebuild your labels, and check the list of features you would lose before you switch.</p>
 
       <h2>Is there a BarTender alternative for Mac and Linux?</h2>
       <p>Yes. gLabels Plus is a free, open-source label designer that runs on macOS and Linux as well as Windows. It designs barcode, QR code, product and shipping labels, prints one label per row from a CSV file, and prints through the system's own printer driver. The same label files open on all three systems.</p>
@@ -32,7 +36,8 @@
         <li>You want your label files stored locally with no account or subscription.</li>
       </ul>
 
-      <h2>When to keep a paid suite</h2>
+      <h2>What do you lose by switching from BarTender?</h2>
+      <p>You lose live database and ERP connections, native printer languages such as ZPL and TSPL, RFID encoding and central print management. gLabels Plus reads data from files and prints through the normal printer driver. If you design labels, fill them from a spreadsheet and print them, none of this affects you. Keep BarTender if any of these apply:</p>
       <ul>
         <li>Labels must print straight from a live SQL database or ERP with no export step.</li>
         <li>You rely on printer-side features driven by ZPL or other printer languages, such as RFID encoding.</li>
@@ -40,17 +45,35 @@
       </ul>
       <p>If only the first point applies, a small custom integration that exports the data on a schedule is often far cheaper than a licence per station. The maintainer of gLabels Plus builds exactly that kind of <a href="https://usmansaif.com/en/contact" target="_blank" rel="noopener">custom label printing solution</a>.</p>
 
-      <h2>Moving your labels from BarTender</h2>
+      <h2>How to move your labels from BarTender</h2>
       <p>BarTender's .btw files are a closed format, so there is no direct import. Rebuilding a label is usually quick:</p>
       <ol>
         <li>Note the label size and gap from your BarTender page setup, or read it off the roll.</li>
         <li>In gLabels Plus click <b>New label</b> and pick the same size from the <b>Barcode labels</b> category, or create a custom size in the product template designer.</li>
-        <li>Export the data your BarTender label used to a CSV file and connect it on the Merge page.</li>
+        <li>Export the data your BarTender label used to a CSV file with column headings in the first row, and connect it on the <b>Merge</b> page (<kbd>Ctrl</kbd>+<kbd>3</kbd>).</li>
         <li>Add the barcode (<kbd>B</kbd>) and text (<kbd>T</kbd>) and drag the CSV columns onto them.</li>
-        <li>Step through a few records in the merge preview, then print a test label.</li>
+        <li>Turn on <b>View &gt; Merge Preview</b>, step through a few records including the longest product name, then print a test label.</li>
       </ol>
+      <figure><img src="images/features/printing.webp" alt="gLabels Plus print page with a preview of barcode labels" width="640" height="400" loading="lazy" decoding="async"><figcaption>The Print page shows exactly what will be printed.</figcaption></figure>
+      <p>Before you retire the old label, run this short check:</p>
+      <ul>
+        <li>Print the same record from both programs and compare the size and position.</li>
+        <li>Scan both barcodes and confirm they return exactly the same data.</li>
+        <li>Check codes that start with zero. If the zeros are gone, format that column as Text in your spreadsheet and export the CSV again.</li>
+        <li>Keep a PDF or printed copy of each old label for reference.</li>
+      </ul>
       <p>Save the result with <b>File &gt; Save as Template</b> and it appears under <b>My templates</b> for next time.</p>
 
       <h2>Other alternatives people compare</h2>
       <p>NiceLabel (now Loftware) is another paid suite in the same class as BarTender. ZebraDesigner is free in its Essentials edition but only prints to Zebra printers; see <a href="blog/zebra-label-software.html">Zebra label software: a free ZebraDesigner alternative</a>. Online label makers work without installing anything but need an internet connection and keep your designs on someone else's server.</p>
+      <h2>Common questions</h2>
+      <h3>Can gLabels Plus open .btw files?</h3>
+      <p>No. BarTender's .btw format is closed, so labels have to be rebuilt. The data behind them moves across easily as a CSV file.</p>
+      <h3>Can it print to the thermal printer I use with BarTender?</h3>
+      <p>Yes, if the printer works as a normal printer on your computer. gLabels Plus prints through the same installed driver. See the <a href="blog/thermal-printer-label-software.html">thermal printer setup guide</a>.</p>
+      <h3>Can it number labels automatically?</h3>
+      <p>Yes. Variables can count up from label to label, for serial numbers or carton numbers, with or without a CSV file.</p>
+      <h3>Can I use it in a business?</h3>
+      <p>Yes. The GNU GPL v3 allows business use on as many computers as you like, at no cost.</p>
+
       <p>For a broader checklist of what matters in barcode software, read <a href="blog/free-barcode-label-software.html">Free barcode label software for Windows, Linux and Mac</a>.</p>
