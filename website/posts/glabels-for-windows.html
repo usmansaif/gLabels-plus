@@ -1,0 +1,45 @@
+      <p class="answer">To get gLabels on Windows, download the gLabels Plus installer (.exe) or the portable .zip, both free for 64-bit Windows 10 and 11. gLabels Plus is a separately maintained app built on gLabels 4. It opens <code>.glabels</code> files from the original program and also has ready-to-run packages for Linux and macOS.</p>
+
+      <p class="post-cta"><a class="btn btn-primary" href="{{dl_win_exe}}" data-asset="win_exe" download>Download for Windows (.exe)</a> <a class="btn btn-ghost" href="download.html">Linux, macOS and portable</a></p>
+
+      <h2>Which gLabels should you download?</h2>
+      <p>Several programs share the gLabels name, which makes searching for a download confusing:</p>
+      <ul>
+        <li><b>gLabels 3</b> is the original Linux program for the GNOME desktop. It has been unsupported since 2018, although some Linux distributions still package it.</li>
+        <li><b>gLabels 4 (glabels-qt)</b> is Jaye Evins' rewrite of gLabels in Qt. It is a development version with no stable release so far. Its home is <a href="https://glabels.org" target="_blank" rel="noopener">glabels.org</a>.</li>
+        <li><b>gLabels Plus</b> is the app on this website, maintained by Usman Saif. It builds on gLabels 4 and adds Windows, Linux and macOS installers, thermal roll sizes, sample labels, smart guides and more. It is a separate project from glabels.org.</li>
+      </ul>
+
+      <h2>How to install gLabels Plus on Windows 10 or 11</h2>
+      <ol>
+        <li>Download the <a href="{{dl_win_exe}}" data-asset="win_exe" download>.exe installer</a>.</li>
+        <li>Run it. If Windows SmartScreen shows a warning, check that the file came from the <a href="{{releases_url}}" target="_blank" rel="noopener">gLabels Plus releases page</a>, then choose <b>More info &gt; Run anyway</b>.</li>
+        <li>Open gLabels Plus and click <b>New label</b>. Search by part number, such as <i>avery 5160</i>, or by size, such as <i>50x25</i>.</li>
+        <li>Add text (<kbd>T</kbd>) and a barcode (<kbd>B</kbd>), then print to any printer installed in Windows.</li>
+      </ol>
+      <p>Can't install programs on your work computer? Download the <a href="{{dl_win_zip}}" data-asset="win_zip" download>portable .zip</a>, extract it and run gLabels Plus from the folder. It needs no admin rights.</p>
+
+      <h2>How to install it on Linux</h2>
+      <ul>
+        <li><b>Ubuntu, Debian and Linux Mint:</b> download the <a href="{{dl_deb}}" data-asset="deb" download>.deb package</a> and open it with your software installer, or run <code>sudo apt install ./</code> followed by the file name.</li>
+        <li><b>Fedora and openSUSE:</b> use the <a href="{{dl_rpm}}" data-asset="rpm" download>.rpm package</a>.</li>
+        <li><b>Other distributions:</b> make the <a href="{{dl_appimage}}" data-asset="appimage" download>AppImage</a> executable and run it. Nothing is installed.</li>
+      </ul>
+
+      <h2>How to install it on a Mac</h2>
+      <p>Download the <a href="{{dl_mac_dmg}}" data-asset="mac_dmg" download>.dmg for Apple silicon</a>, open it and drag gLabels Plus to Applications. On an Intel Mac, <a href="download.html#build">build it from source</a>.</p>
+
+      <h2>Will my old .glabels files open?</h2>
+      <p>Yes. gLabels Plus reads label files from gLabels 3 and gLabels 4, including the compressed files gLabels 3 saves. Choose <b>File &gt; Open</b> and pick the file. Keep a copy of the original: a file saved again in gLabels Plus uses the newer format, which gLabels 3 can't read.</p>
+
+      <h2>What does gLabels Plus add?</h2>
+{{compare_glabels}}
+
+      <h2>What can you print with it?</h2>
+      <p>The same app handles Avery and other label sheets on an ordinary printer, and rolls on a thermal printer. These guides cover the common jobs:</p>
+      <ul>
+        <li><a href="blog/print-labels-from-excel.html">Print barcode labels from an Excel sheet</a></li>
+        <li><a href="blog/zebra-label-software.html">Design and print Zebra labels</a></li>
+        <li><a href="blog/thermal-printer-label-software.html">Set up a TSC, Xprinter or Godex thermal printer</a></li>
+        <li><a href="blog/barcode-maker.html">Make Code 128, EAN-13, UPC-A and QR codes</a></li>
+      </ul>

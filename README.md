@@ -6,7 +6,8 @@ Design barcode, address, shipping and product labels, name badges, CD/DVD labels
 business cards, with mail merge and over 1,800 ready-made templates from 70+ brands, for
 sheet printers and thermal roll printers.
 
-**Website:** [usmansaif.github.io/gLabels-plus](https://usmansaif.github.io/gLabels-plus/)
+**Website:** [usmansaif.github.io/gLabels-plus](https://usmansaif.github.io/gLabels-plus/) ·
+**[Download for Windows, Linux and macOS](https://usmansaif.github.io/gLabels-plus/download.html)**
 
 ![gLabels Plus splash screen](docs/images/screenshots/splash.png)
 
@@ -15,7 +16,7 @@ Jaye Evins. It adds a refreshed interface, faster ways to work, and new barcode 
 
 | | |
 |:--|:--|
-| **Version** | 5.0 |
+| **Version** | 5.1.6 |
 | **Maintainer** | [Usman Saif](https://usmansaif.com) |
 | **Original author** | Jaye Evins (gLabels) |
 | **License** | GPL v3 or later |
@@ -222,16 +223,16 @@ The definitions are in [templates/barcode-labels-templates.xml](templates/barcod
 
 ## Download
 
-Ready-to-run packages will be published on the
-[Releases page](https://github.com/usmansaif/gLabels-plus/releases):
+Get the installer for your system from the
+[download page](https://usmansaif.github.io/gLabels-plus/download.html), or all files from the
+[Releases page](https://github.com/usmansaif/gLabels-plus/releases). On Windows, see
+[gLabels for Windows](https://usmansaif.github.io/gLabels-plus/blog/glabels-for-windows.html).
 
 | Platform | Packages |
 |:--|:--|
 | Linux | `.AppImage`, `.deb`, `.rpm`, `.tar.gz` (Qt bundled; Ubuntu 20.04 LTS and newer) |
 | Windows | `.exe` installer and portable `.zip` |
 | macOS | `.dmg` and `.tar.gz` |
-
-Until the first release is published, build from source as described below.
 
 *******************************************************************************
 

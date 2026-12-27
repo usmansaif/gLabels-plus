@@ -282,7 +282,7 @@ td:nth-child(2) { color: var(--muted); font-variant-numeric: tabular-nums; }
 .site-footer { background: #111113; color: #a1a1a8; border-top: 1px solid #27272a; padding: 64px 0 24px; font-size: .94rem; }
 .site-footer a { color: #d4d4d8; }
 .site-footer .brand { color: #fff; margin-bottom: 14px; }
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1.25fr 1fr 1fr; gap: 32px; }
 .footer-grid h2, .footer-grid h4 { color: #fafafa; font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin: 6px 0 14px; }
 .footer-grid > nav a, .footer-grid > div:not(.footer-about) a { display: block; padding: 4px 0; }
 .footer-about p { max-width: 380px; }

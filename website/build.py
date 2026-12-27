@@ -28,7 +28,7 @@ RELEASES_URL = REPO_URL + "/releases"
 NAME = "gLabels Plus"
 VERSION = "5.1.6"
 RELEASE_DATE = "2026-11-28"          # ISO date of the release named by VERSION
-UPDATED = "2026-12-23"               # last site update; a page or post can set its own "updated"
+UPDATED = "2026-12-28"               # last site update; a page or post can set its own "updated"
 RELEASE_TAG = "v" + VERSION          # GitHub release tag the download buttons fall back to
 PKG_VERSION = "5.1"                  # version string used in the release asset file names
 DOWNLOAD_BASE = f"{RELEASES_URL}/download/{RELEASE_TAG}/"
@@ -43,6 +43,7 @@ DOWNLOADS = {
     "mac_dmg": f"glabels-qt-{PKG_VERSION}-macos-arm64.dmg",
     "mac_tar": f"glabels-qt-{PKG_VERSION}-macos-arm64.tar.gz",
 }
+INDEXNOW_KEY = "09cba460bdca511dcb630501c6a4d1a4"   # public key file that lets Bing and others verify IndexNow pings
 CONTACT_URL = "https://usmansaif.com/en/contact"   # custom barcode label printing solutions
 MAINTAINER = {"@type": "Person", "@id": SITE_URL + "#maintainer", "name": "Usman Saif",
               "url": "https://usmansaif.com", "jobTitle": "Maintainer of gLabels Plus"}
@@ -305,39 +306,45 @@ NAV = [("features.html", "Features"), ("download.html", "Download"), ("whats-new
        ("blog.html", "Blog"), ("faq.html", "FAQ"), ("donate.html", "Donate")]
 
 # Blog posts, newest first. The body of each lives in website/posts/<slug>.html.
+# nav: short link text for the footer, which links every guide from every page.
 # keywords: the searches the post is written to answer (from Google Keyword Planner).
 BLOG = [
-    dict(slug="free-label-printing-software", date="2026-12-17", updated="2026-12-23", read=7,
+    dict(slug="glabels-for-windows", nav="gLabels for Windows", date="2026-12-28", read=4,
+         title="gLabels for Windows: Free Download & Install Guide",
+         h1="gLabels for Windows: free download and install guide",
+         description="Download gLabels Plus for Windows 10 and 11, free: installer or portable .zip. Opens your old .glabels files. Linux and macOS packages too.",
+         keywords="glabels for windows, glabels download, glabels windows installer, glabels 4, glabels-qt windows"),
+    dict(slug="free-label-printing-software", nav="Free label printing software", date="2026-12-17", updated="2026-12-23", read=7,
          title="Free Label Printing Software: Design & Print Offline",
          h1="Free label printing software that works offline",
          description="Looking for free label printing software? Compare what to look for and design address, product, Avery sheet and thermal labels offline with gLabels Plus.",
          keywords="free label printing software, free label software, label design software, label maker software, avery label software"),
-    dict(slug="thermal-printer-label-software", date="2026-12-14", updated="2026-12-23", read=6,
-         title="Thermal Label Software for Xprinter, TSC, Godex & Zebra",
+    dict(slug="thermal-printer-label-software", nav="Thermal label software", date="2026-12-14", updated="2026-12-28", read=6,
+         title="Free Thermal Label Printer Software: Zebra, TSC, Xprinter",
          h1="Label software for TSC, Xprinter, Godex and Zebra thermal printers",
          description="Free thermal label printing software that works offline. Set up Xprinter, TSC, Godex and Zebra rolls and print sharp barcodes on Windows, Linux or Mac.",
          keywords="thermal printer software, label software for thermal printer, tsc label software, xprinter software, godex software, thermal label software"),
-    dict(slug="barcode-maker", date="2026-12-11", updated="2026-12-23", read=6,
+    dict(slug="barcode-maker", nav="Barcode maker", date="2026-12-11", updated="2026-12-23", read=6,
          title="Barcode Maker: How to Make and Print Barcode Labels for Free",
          h1="How to make and print barcode labels for free",
          description="Free barcode maker for Code 128, EAN-13, UPC-A and QR code labels. Choose the right barcode type and print on label sheets or a thermal printer.",
          keywords="barcode maker, barcode generator software, barcode label design software, generate bar code, barcode labels"),
-    dict(slug="print-labels-from-excel", date="2026-12-08", read=6,
-         title="How to Print Labels from Excel, with Barcodes (Free)",
-         h1="How to print labels from Excel, with barcodes",
-         description="Print labels from an Excel spreadsheet step by step: save as CSV, merge names, prices and barcodes into a label, preview every row and print, free.",
+    dict(slug="print-labels-from-excel", nav="Barcode labels from Excel", date="2026-12-08", updated="2026-12-28", read=6,
+         title="How to Print Barcode Labels from Excel (Free, 6 Steps)",
+         h1="How to print barcode labels from Excel",
+         description="Turn an Excel sheet into barcode labels in 6 steps: save as CSV, choose a label, add your columns, preview every row and print. Free, no Word needed.",
          keywords="print labels from excel, mail merge labels, barcode labels from excel, excel to barcode labels"),
-    dict(slug="zebra-label-software", date="2026-12-04", updated="2026-12-23", read=6,
+    dict(slug="zebra-label-software", nav="Zebra label software", date="2026-12-04", updated="2026-12-28", read=6,
          title="Zebra Label Software: A Free ZebraDesigner Alternative",
          h1="Zebra label software: a free ZebraDesigner alternative",
-         description="Design and print Zebra labels without a paid licence. How gLabels Plus compares with ZebraDesigner, and how to set up 4×6 and 50×25 mm Zebra labels.",
+         description="Free Zebra label design and printing software. How gLabels Plus compares with ZebraDesigner, and how to set up 4×6 and 50×25 mm Zebra labels.",
          keywords="zebra designer, zebra label software, zebra label printer software, zebradesigner alternative"),
-    dict(slug="free-bartender-alternative", date="2026-12-01", updated="2026-12-23", read=6,
+    dict(slug="free-bartender-alternative", nav="BarTender alternative", date="2026-12-01", updated="2026-12-23", read=6,
          title="Free BarTender Alternative for Windows, Linux & Mac",
          h1="A free BarTender alternative for barcode labels",
          description="Free, open-source BarTender alternative: design barcode, product and shipping labels with CSV merge on Windows, Linux and macOS. No licence fee.",
          keywords="bartender alternative, free bartender alternative, bartender software, nicelabel alternative"),
-    dict(slug="free-barcode-label-software", date="2026-11-27", updated="2026-12-23", read=8,
+    dict(slug="free-barcode-label-software", nav="Barcode label software", date="2026-11-27", updated="2026-12-23", read=8,
          title="Free Barcode Label Software for Windows, Linux & Mac (2026)",
          h1="Free barcode label software for Windows, Linux and Mac",
          description="The barcode software buyer's checklist and a free, open-source pick: design, generate and print barcode labels on any printer with gLabels Plus.",
@@ -345,7 +352,7 @@ BLOG = [
 ]
 for _post in BLOG:
     _post["file"] = "blog/" + _post["slug"] + ".html"   # served at /blog/<slug>.html
-    _post["label"] = _post["h1"][0].upper() + _post["h1"][1:]
+    _post["label"] = _post["h1"]
 
 
 # --------------------------------------------------------------------------
@@ -355,8 +362,8 @@ for _post in BLOG:
 PAGES = {
     "index": dict(
         file="index.html", label="Home",
-        title="gLabels Plus: Free Barcode Label Software & Label Designer",
-        description="Free barcode label software for Windows, Linux and macOS. Open source and offline: design barcode, QR and thermal labels, with bulk printing from CSV.",
+        title="gLabels Plus: Free Barcode Label Software (Official Site)",
+        description="Download gLabels Plus free for Windows, Linux and macOS. Design barcode, QR, Avery and thermal labels offline, and print in bulk from CSV. No account.",
     ),
     "features": dict(
         file="features.html", label="Features",
@@ -668,7 +675,7 @@ def software_app(extra=None):
                       + ([SITE_URL + "images/screenshots/claude-chat.png"] if CLAUDE_VERSION else []),
         "image": OG_IMAGE,
         "url": SITE_URL,
-        "sameAs": [REPO_URL],
+        "sameAs": [REPO_URL, "https://sourceforge.net/projects/glabels-plus/"],
         "author": {"@id": MAINTAINER["@id"]},
         "maintainer": {"@id": MAINTAINER["@id"]},
         "contributor": {"@type": "Person", "name": "Jaye Evins"},
@@ -850,6 +857,7 @@ def custom_solution():
 
 
 def footer():
+    guide_links = "\n".join(f'      <a href="{p["file"]}">{p["nav"]}</a>' for p in BLOG)
     return custom_solution() + f'''<footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-about">
@@ -865,6 +873,10 @@ def footer():
       <a href="barcode-labels.html">Barcode label sizes</a>
       <a href="blog.html">Blog and guides</a>
       <a href="./#screenshots">Screenshots</a>
+    </nav>
+    <nav aria-label="Guides">
+      <h2>Guides</h2>
+{guide_links}
     </nav>
     <nav aria-label="Developers">
       <h2>Developers</h2>
@@ -978,7 +990,8 @@ def render(key, page, body):
 def post_body(post):
     """Wrap a blog post's own HTML (website/posts/<slug>.html) with its hero, byline and related posts."""
     text = (ROOT / "posts" / (post["slug"] + ".html")).read_text(encoding="utf-8")
-    related = [p for p in BLOG if p is not post][:3]
+    i = BLOG.index(post)
+    related = [BLOG[(i + n) % len(BLOG)] for n in (1, 2, 3)]   # rotate, so every guide gets links
     changed = page_updated(post)
     updated = (f' · Updated <time datetime="{changed}">{human_date(changed)}</time>' if changed != post["date"] else "")
     return f'''  <section class="page-hero">
@@ -1109,6 +1122,7 @@ def main():
     (OUT / "sitemap-images.xml").write_text(image_sitemap(), encoding="utf-8")
     (OUT / "robots.txt").write_text(robots(), encoding="utf-8")
     (OUT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
+    (OUT / (INDEXNOW_KEY + ".txt")).write_text(INDEXNOW_KEY, encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     print("wrote 404.html sitemap.xml sitemap-images.xml robots.txt llms.txt")
 
