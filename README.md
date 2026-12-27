@@ -6,8 +6,8 @@ Design barcode, address, shipping and product labels, name badges, CD/DVD labels
 business cards, with mail merge and over 1,800 ready-made templates from 70+ brands, for
 sheet printers and thermal roll printers.
 
-**Website:** [usmansaif.github.io/gLabels-plus](https://usmansaif.github.io/gLabels-plus/) ·
-**[Download for Windows, Linux and macOS](https://usmansaif.github.io/gLabels-plus/download.html)**
+**Website:** [glabels.usmansaif.com](https://glabels.usmansaif.com/) ·
+**[Download for Windows, Linux and macOS](https://glabels.usmansaif.com/download.html)**
 
 ![gLabels Plus splash screen](docs/images/screenshots/splash.png)
 
@@ -20,7 +20,7 @@ Jaye Evins. It adds a refreshed interface, faster ways to work, and new barcode 
 | **Maintainer** | [Usman Saif](https://usmansaif.com) |
 | **Original author** | Jaye Evins (gLabels) |
 | **License** | GPL v3 or later |
-| **Website** | <https://usmansaif.github.io/gLabels-plus/> |
+| **Website** | <https://glabels.usmansaif.com/> |
 | **Repository** | <https://github.com/usmansaif/gLabels-plus> |
 
 *******************************************************************************
@@ -224,9 +224,9 @@ The definitions are in [templates/barcode-labels-templates.xml](templates/barcod
 ## Download
 
 Get the installer for your system from the
-[download page](https://usmansaif.github.io/gLabels-plus/download.html), or all files from the
+[download page](https://glabels.usmansaif.com/download.html), or all files from the
 [Releases page](https://github.com/usmansaif/gLabels-plus/releases). On Windows, see
-[gLabels for Windows](https://usmansaif.github.io/gLabels-plus/blog/glabels-for-windows.html).
+[gLabels for Windows](https://glabels.usmansaif.com/blog/glabels-for-windows.html).
 
 | Platform | Packages |
 |:--|:--|

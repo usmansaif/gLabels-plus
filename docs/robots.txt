@@ -45,5 +45,5 @@ Allow: /
 User-agent: DuckAssistBot
 Allow: /
 
-Sitemap: https://usmansaif.github.io/gLabels-plus/sitemap.xml
-Sitemap: https://usmansaif.github.io/gLabels-plus/sitemap-images.xml
+Sitemap: https://glabels.usmansaif.com/sitemap.xml
+Sitemap: https://glabels.usmansaif.com/sitemap-images.xml

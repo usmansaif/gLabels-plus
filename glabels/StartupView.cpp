@@ -738,7 +738,7 @@ namespace glabels
                         { "keys",     tr("Keyboard shortcuts") },
                         { "help",     tr("Help") },
                         { "whatsnew", tr("What's New") },
-                        { "https://usmansaif.github.io/gLabels-plus", tr("Website") },
+                        { "https://glabels.usmansaif.com", tr("Website") },
                 };
 
                 QStringList parts;

@@ -37,11 +37,11 @@
     <keyword>sticker</keyword>
     <keyword>mail merge</keyword>
   </keywords>
-  <url type="homepage">https://usmansaif.github.io/gLabels-plus/</url>
+  <url type="homepage">https://glabels.usmansaif.com/</url>
   <url type="bugtracker">https://github.com/usmansaif/gLabels-plus/issues</url>
   <url type="vcs-browser">https://github.com/usmansaif/gLabels-plus</url>
-  <url type="faq">https://usmansaif.github.io/gLabels-plus/faq.html</url>
-  <url type="donation">https://usmansaif.github.io/gLabels-plus/donate.html</url>
+  <url type="faq">https://glabels.usmansaif.com/faq.html</url>
+  <url type="donation">https://glabels.usmansaif.com/donate.html</url>
   <content_rating type="oars-1.1" />
   <supports>
     <control>pointing</control>
@@ -56,23 +56,23 @@
   </branding>
   <screenshots>
     <screenshot type="default">
-      <image>https://usmansaif.github.io/gLabels-plus/images/screenshots/editor.png</image>
+      <image>https://glabels.usmansaif.com/images/screenshots/editor.png</image>
       <caption>Designing a label</caption>
     </screenshot>
     <screenshot>
-      <image>https://usmansaif.github.io/gLabels-plus/images/screenshots/product-chooser.png</image>
+      <image>https://glabels.usmansaif.com/images/screenshots/product-chooser.png</image>
       <caption>Choosing a label template</caption>
     </screenshot>
     <screenshot>
-      <image>https://usmansaif.github.io/gLabels-plus/images/screenshots/properties.png</image>
+      <image>https://glabels.usmansaif.com/images/screenshots/properties.png</image>
       <caption>Editing object properties</caption>
     </screenshot>
     <screenshot>
-      <image>https://usmansaif.github.io/gLabels-plus/images/screenshots/print.png</image>
+      <image>https://glabels.usmansaif.com/images/screenshots/print.png</image>
       <caption>Printing a sheet of labels</caption>
     </screenshot>
     <screenshot>
-      <image>https://usmansaif.github.io/gLabels-plus/images/screenshots/claude-chat.png</image>
+      <image>https://glabels.usmansaif.com/images/screenshots/claude-chat.png</image>
       <caption>Designing a label with the Claude chat panel</caption>
     </screenshot>
   </screenshots>

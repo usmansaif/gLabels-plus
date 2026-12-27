@@ -55,9 +55,9 @@ namespace glabels
 
         namespace
         {
-                const QString SITE_URL    = QStringLiteral( "https://usmansaif.github.io/gLabels-plus/" );
+                const QString SITE_URL    = QStringLiteral( "https://glabels.usmansaif.com/" );
                 const QString SOURCE_URL  = QStringLiteral( "https://github.com/usmansaif/gLabels-plus" );
-                const QString DONATE_URL  = QStringLiteral( "https://usmansaif.github.io/gLabels-plus/donate.html" );
+                const QString DONATE_URL  = QStringLiteral( "https://glabels.usmansaif.com/donate.html" );
                 const QString CUSTOM_URL  = QStringLiteral( "https://usmansaif.com/en/contact" );
                 const QString LICENSE_URL = QStringLiteral( "https://www.gnu.org/licenses/gpl-3.0.html" );
                 const QString ORIGINAL_URL = QStringLiteral( "https://glabels.org" );

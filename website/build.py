@@ -22,7 +22,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent
 OUT = ROOT.parent / "docs"
 
-SITE_URL = "https://usmansaif.github.io/gLabels-plus/"
+SITE_URL = "https://glabels.usmansaif.com/"
 REPO_URL = "https://github.com/usmansaif/gLabels-plus"
 RELEASES_URL = REPO_URL + "/releases"
 NAME = "gLabels Plus"
@@ -739,7 +739,7 @@ def faq_schema(items):
 def schema_for(key, page):
     graph = [
         {"@type": "WebSite", "@id": SITE_URL + "#website", "url": SITE_URL, "name": NAME,
-         "description": PAGES["index"]["description"], "inLanguage": "en", "publisher": {"@id": MAINTAINER["@id"]}},
+         "alternateName": ["gLabels+", "glabels.usmansaif.com"], "description": PAGES["index"]["description"], "inLanguage": "en", "publisher": {"@id": MAINTAINER["@id"]}},
         MAINTAINER,
     ]
     if key != "index":          # a breadcrumb trail needs at least two items
@@ -1123,6 +1123,7 @@ def main():
     (OUT / "robots.txt").write_text(robots(), encoding="utf-8")
     (OUT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
     (OUT / (INDEXNOW_KEY + ".txt")).write_text(INDEXNOW_KEY, encoding="utf-8")
+    (OUT / "CNAME").write_text(SITE_URL.split("/")[2] + "\n", encoding="utf-8")   # GitHub Pages custom domain
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     print("wrote 404.html sitemap.xml sitemap-images.xml robots.txt llms.txt")
 

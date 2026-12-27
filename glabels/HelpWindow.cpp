@@ -466,9 +466,9 @@ namespace glabels
                 toolbar->addWidget( spacer );
 
                 auto* websiteAction = toolbar->addAction( tr("Website") );
-                websiteAction->setToolTip( "https://usmansaif.github.io/gLabels-plus" );
+                websiteAction->setToolTip( "https://glabels.usmansaif.com" );
                 connect( websiteAction, &QAction::triggered, this, []() {
-                        QDesktopServices::openUrl( QUrl( "https://usmansaif.github.io/gLabels-plus" ) );
+                        QDesktopServices::openUrl( QUrl( "https://glabels.usmansaif.com" ) );
                 } );
 
                 // Extra keyboard shortcuts
