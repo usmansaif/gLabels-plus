@@ -24,6 +24,8 @@
 #include "Version.hpp"
 
 #include <QDebug>
+#include <QDir>
+#include <QFileInfo>
 #include <QLocale>
 #include <QPrinterInfo>
 #include <QString>
@@ -372,6 +374,37 @@ namespace glabels::model
                 mInstance->endGroup();
 
                 emit mInstance->changed();
+        }
+
+
+        ///
+        /// Remove deleted, moved or renamed files from the recent file list
+        ///
+        /// A file is kept when its folder is missing too: it may be on a drive
+        /// that is not connected right now.
+        ///
+        void Settings::pruneRecentFileList()
+        {
+                const QStringList list = recentFileList();
+
+                QStringList kept;
+                for ( const auto& filePath : list )
+                {
+                        QFileInfo info( filePath );
+                        if ( info.exists() || !info.absoluteDir().exists() )
+                        {
+                                kept << filePath;
+                        }
+                }
+
+                if ( kept != list )
+                {
+                        mInstance->beginGroup( "Recent" );
+                        mInstance->setValue( "files", kept );
+                        mInstance->endGroup();
+
+                        emit mInstance->changed();
+                }
         }
 
 

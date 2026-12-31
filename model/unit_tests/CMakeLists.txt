@@ -17,6 +17,14 @@ if (Qt6Test_FOUND)
   add_test (NAME DataSource COMMAND TestDataSource)
 
   #=======================================
+  # Test Settings class (recent file list)
+  #=======================================
+  qt6_wrap_cpp (TestSettings_moc_sources TestSettings.hpp)
+  add_executable (TestSettings TestSettings.cpp ${TestSettings_moc_sources})
+  target_link_libraries (TestSettings Model Qt6::Test)
+  add_test (NAME Settings COMMAND TestSettings)
+
+  #=======================================
   # Test XmlUtil class
   #=======================================
   qt6_wrap_cpp (TestXmlUtil_moc_sources TestXmlUtil.hpp)

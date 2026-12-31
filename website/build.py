@@ -26,7 +26,7 @@ SITE_URL = "https://glabels.usmansaif.com/"
 REPO_URL = "https://github.com/usmansaif/gLabels-plus"
 RELEASES_URL = REPO_URL + "/releases"
 NAME = "gLabels Plus"
-VERSION = "5.1.7"
+VERSION = "5.1.8"
 RELEASE_DATE = "2026-12-31"          # ISO date of the release named by VERSION
 UPDATED = "2026-12-31"               # last site update; a page or post can set its own "updated"
 RELEASE_TAG = "v" + VERSION          # GitHub release tag the download buttons fall back to
@@ -151,6 +151,7 @@ LATEST = [
          how="Product chooser &gt; <b>Barcode labels</b> category"),
 ]
 LATEST_MINOR = [
+    "The Recent list tidies itself: labels you deleted, moved or renamed are removed, while labels on a disconnected drive stay",
     "Watch Claude work: objects appear on the label one by one as Claude writes them, with the current step and time shown",
     "Paste pictures and screenshots into the Claude chat, or drop files anywhere on it; attachments show a preview",
     "New Claude chat start screen with suggestions that fit the label you have open",

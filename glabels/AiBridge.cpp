@@ -595,6 +595,7 @@ namespace glabels
                 }
                 status.insert( "documents", docs );
 
+                model::Settings::pruneRecentFileList();
                 QJsonArray recent;
                 for ( const QString& f : model::Settings::recentFileList().mid( 0, 10 ) )
                 {

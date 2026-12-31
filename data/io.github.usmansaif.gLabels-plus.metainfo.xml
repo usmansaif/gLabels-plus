@@ -78,6 +78,14 @@
   </screenshots>
   <translation type="qt">glabels-qt/translations/glabels</translation>
   <releases>
+    <release version="5.1.8" date="2026-12-31">
+      <description>
+        <ul>
+          <li>Deleted, moved or renamed labels are removed from the Recent list</li>
+          <li>Labels on a drive that is not connected stay in the Recent list</li>
+        </ul>
+      </description>
+    </release>
     <release version="5.1.7" date="2026-12-31">
       <description>
         <ul>

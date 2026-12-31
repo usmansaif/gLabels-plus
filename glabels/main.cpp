@@ -138,6 +138,16 @@ int main( int argc, char **argv )
         splash.show();
         splash.setProgress( 5, QCoreApplication::translate( "main", "Loading settings..." ) );
         glabels::model::Settings::init();
+
+        // Drop recent files that no longer exist, now and whenever the user comes back
+        glabels::model::Settings::pruneRecentFileList();
+        QObject::connect( qGuiApp, &QGuiApplication::applicationStateChanged, qGuiApp, []( Qt::ApplicationState state ) {
+                if ( state == Qt::ApplicationActive )
+                {
+                        glabels::model::Settings::pruneRecentFileList();
+                }
+        } );
+
         glabels::model::BuiltInFonts::init();
         splash.setProgress( 20, QCoreApplication::translate( "main", "Loading label templates..." ) );
         glabels::model::Db::init();

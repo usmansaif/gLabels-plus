@@ -103,6 +103,7 @@ namespace glabels::model
                 static QStringList recentFileList();
                 static void addToRecentFileList( const QString& filePath );
                 static void removeFromRecentFileList( const QString& filePath );
+                static void pruneRecentFileList();
 
                 static QString recentPrinter();
                 static void setRecentPrinter( const QString& printer );
