@@ -26,9 +26,9 @@ SITE_URL = "https://glabels.usmansaif.com/"
 REPO_URL = "https://github.com/usmansaif/gLabels-plus"
 RELEASES_URL = REPO_URL + "/releases"
 NAME = "gLabels Plus"
-VERSION = "5.1.6"
-RELEASE_DATE = "2026-11-28"          # ISO date of the release named by VERSION
-UPDATED = "2026-12-28"               # last site update; a page or post can set its own "updated"
+VERSION = "5.1.7"
+RELEASE_DATE = "2026-12-31"          # ISO date of the release named by VERSION
+UPDATED = "2026-12-31"               # last site update; a page or post can set its own "updated"
 RELEASE_TAG = "v" + VERSION          # GitHub release tag the download buttons fall back to
 PKG_VERSION = "5.1"                  # version string used in the release asset file names
 DOWNLOAD_BASE = f"{RELEASES_URL}/download/{RELEASE_TAG}/"
@@ -151,6 +151,9 @@ LATEST = [
          how="Product chooser &gt; <b>Barcode labels</b> category"),
 ]
 LATEST_MINOR = [
+    "Watch Claude work: objects appear on the label one by one as Claude writes them, with the current step and time shown",
+    "Paste pictures and screenshots into the Claude chat, or drop files anywhere on it; attachments show a preview",
+    "New Claude chat start screen with suggestions that fit the label you have open",
     "Resize a group or several objects at once: drag a corner of the selection box, proportions stay locked",
     "Text boxes grow to fit when you pick a bigger font, around their alignment and within the label",
     "Esc on the Print page goes back to the editor",

@@ -90,6 +90,7 @@ namespace glabels
                 void setModel( model::Model* model );
                 bool isEmpty() const;
                 UndoRedoModel* undoRedoModel() const;
+                LabelEditor* labelEditor() const;
                 void showEditorPage();                  // switch to the editor unless it is showing
                 void showClaudeChat();                  // show the Claude chat panel and focus it
                 void closeDocument();

@@ -35,6 +35,12 @@ namespace glabels
 {
         class MainWindow;
 
+        namespace model
+        {
+                class Model;
+                class ModelObject;
+        }
+
 
         ///
         /// Lets an AI assistant (Claude Code, Claude Desktop) work with the labels
@@ -67,6 +73,10 @@ namespace glabels
 
                 /// The id tools use for the label in window (see get_status)
                 static int documentId( MainWindow* window );
+
+                /// Objects for model from objects_xml, not added to it, to show what an
+                /// assistant is about to do.  Empty if they can't be read.  The caller owns them.
+                static QList<model::ModelObject*> previewObjects( const QString& xml, const model::Model* model );
 
                 /// Number of assistants connected right now
                 int clientCount() const;

@@ -21,6 +21,8 @@
 
 #include "LabelEditor.hpp"
 
+#include "ClaudeActivity.hpp"
+
 #include "Cursors.hpp"
 #include "UndoRedoModel.hpp"
 #include "VariableHighlighter.hpp"
@@ -62,6 +64,22 @@
 //
 namespace
 {
+        /* Fading in what an AI assistant added (ms) */
+        const QColor assistantColor( 0xd9, 0x77, 0x57 );
+        const double revealFade    = 260;
+        const double revealOutline = 700;
+
+        /// Time from one object to the next: all of them have started within 1.4 s
+        double revealStep( qsizetype count )
+        {
+                return qMin( 140.0, 1400.0 / qMax( count, qsizetype( 1 ) ) );
+        }
+
+        double revealTotal( qsizetype count )
+        {
+                return count * revealStep( count ) + revealOutline;
+        }
+
         const int     nZoomLevels = 11;
         const double  zoomLevels[nZoomLevels] = { 8, 6, 4, 3, 2, 1.5, 1, 0.75, 0.67, 0.50, 0.33 };
 
@@ -232,6 +250,17 @@ namespace glabels
                 setFocusPolicy(Qt::StrongFocus);
                 setAcceptDrops( true );
 
+                mAssistantActivity = new ClaudeActivity( ClaudeActivity::Floating, mScrollArea->viewport() );
+                mRevealTimer.setInterval( 33 );
+                connect( &mRevealTimer, &QTimer::timeout, this, [this]() {
+                        if ( mRevealClock.elapsed() > revealTotal( mRevealObjects.size() ) )
+                        {
+                                mRevealTimer.stop();
+                                mRevealObjects.clear();
+                        }
+                        update();
+                } );
+
                 connect( model::Settings::instance(), SIGNAL(changed()), this, SLOT(onSettingsChanged()) );
                 onSettingsChanged();
         }
@@ -340,6 +369,9 @@ namespace glabels
         void
         LabelEditor::setModel( model::Model* model, UndoRedoModel* undoRedoModel )
         {
+                clearAssistantPreview();
+                mRevealObjects.clear();
+
                 endTextEdit( false );
 
                 mModel = model;
@@ -1713,6 +1745,7 @@ namespace glabels
                         drawSelectRegionLayer( &painter );
                         drawGuidesLayer( &painter );
                         drawMeasureLayer( &painter );
+                        drawAssistantLayer( &painter );
                 }
         }
 
@@ -2036,6 +2069,27 @@ namespace glabels
         void
         LabelEditor::drawObjectsLayer( QPainter* painter )
         {
+                auto drawObjects = [&]( bool inEditor, const merge::Record& record, const model::Variables& variables )
+                {
+                        if ( mAssistantPreview.empty() && mRevealObjects.isEmpty() )
+                        {
+                                mModel->draw( painter, inEditor, record, variables );
+                                return;
+                        }
+
+                        const double dimmed = ( mAssistantReplaces && !mAssistantPreview.empty() ) ? 0.15 : 1.0;
+                        for ( model::ModelObject* object : mModel->objectList() )
+                        {
+                                painter->setOpacity( dimmed * revealOpacity( object ) );
+                                object->draw( painter, inEditor, record, variables );
+                        }
+                        painter->setOpacity( 1.0 );
+                        for ( const auto& object : mAssistantPreview )
+                        {
+                                object->draw( painter, inEditor, record, variables );
+                        }
+                };
+
                 auto* merge = mModel->merge();
                 if ( mPreviewRecord >= 0 && merge )
                 {
@@ -2043,12 +2097,12 @@ namespace glabels
                         if ( mPreviewRecord < records.size() )
                         {
                                 model::Variables variables( mModel->constVariables() );
-                                mModel->draw( painter, false, records[mPreviewRecord], variables );
+                                drawObjects( false, records[mPreviewRecord], variables );
                                 return;
                         }
                 }
 
-                mModel->draw( painter, true, merge::NullRecord(), model::Variables() );
+                drawObjects( true, merge::NullRecord(), model::Variables() );
         }
 
 
@@ -2584,6 +2638,121 @@ namespace glabels
         ///
         /// Event filter for in-place editor
         ///
+        void LabelEditor::setAssistantStatus( const QString& status )
+        {
+                if ( status.isEmpty() )
+                {
+                        mAssistantActivity->stop();
+                }
+                else if ( mAssistantActivity->isHidden() )
+                {
+                        mAssistantActivity->start( status );
+                }
+                else
+                {
+                        mAssistantActivity->setText( status );
+                }
+        }
+
+
+        void LabelEditor::setAssistantPreview( const QList<model::ModelObject*>& objects, bool replacesLabel )
+        {
+                mAssistantPreview.clear();
+                for ( model::ModelObject* object : objects )
+                {
+                        mAssistantPreview.emplace_back( object );
+                }
+                mAssistantReplaces = replacesLabel;
+                update();
+        }
+
+
+        void LabelEditor::clearAssistantPreview()
+        {
+                if ( !mAssistantPreview.empty() )
+                {
+                        mAssistantPreview.clear();
+                        update();
+                }
+        }
+
+
+        void LabelEditor::revealObjects( const QList<model::ModelObject*>& objects )
+        {
+                const int alreadyShown = int( mAssistantPreview.size() );
+                clearAssistantPreview();
+
+                mRevealObjects.clear();
+                mRevealTimer.stop();
+                // Not when the desktop has animations turned off
+                if ( style()->styleHint( QStyle::SH_Widget_Animation_Duration, nullptr, this ) > 0 )
+                {
+                        for ( model::ModelObject* object : objects.mid( qMin( alreadyShown, int( objects.size() ) ) ) )
+                        {
+                                mRevealObjects << object;
+                        }
+                }
+                if ( !mRevealObjects.isEmpty() )
+                {
+                        mRevealClock.start();
+                        mRevealTimer.start();
+                }
+                update();
+        }
+
+
+        double LabelEditor::revealOpacity( const model::ModelObject* object ) const
+        {
+                for ( int i = 0; i < mRevealObjects.size(); i++ )
+                {
+                        if ( mRevealObjects[i] == object )
+                        {
+                                const double age = mRevealClock.elapsed() - i * revealStep( mRevealObjects.size() );
+                                return qBound( 0.0, age / revealFade, 1.0 );
+                        }
+                }
+                return 1.0;
+        }
+
+
+        ///
+        /// Outline what the assistant is placing right now
+        ///
+        void LabelEditor::drawAssistantLayer( QPainter* painter )
+        {
+                auto outline = [&]( model::ModelObject* object, double opacity )
+                {
+                        const model::Region extent = object->getExtent();
+                        const double margin = 3 / mScale;
+                        QColor color = assistantColor;
+                        color.setAlphaF( opacity );
+                        QPen pen( color, 2 );
+                        pen.setCosmetic( true );
+                        painter->setPen( pen );
+                        painter->setBrush( Qt::NoBrush );
+                        painter->drawRoundedRect( QRectF( QPointF( extent.x1().pt(), extent.y1().pt() ),
+                                                          QPointF( extent.x2().pt(), extent.y2().pt() ) ).normalized()
+                                                          .adjusted( -margin, -margin, margin, margin ),
+                                                  margin, margin );
+                };
+
+                painter->save();
+                if ( !mAssistantPreview.empty() )
+                {
+                        outline( mAssistantPreview.back().get(), 1.0 );
+                }
+                for ( int i = 0; i < mRevealObjects.size(); i++ )
+                {
+                        const double age = mRevealClock.elapsed() - i * revealStep( mRevealObjects.size() );
+                        if ( mRevealObjects[i] && age > 0 && age < revealOutline )
+                        {
+                                outline( mRevealObjects[i], 1.0 - age / revealOutline );
+                        }
+                }
+                painter->restore();
+        }
+
+
         bool LabelEditor::eventFilter( QObject* watched, QEvent* event )
         {
                 if ( mTextEditor && watched == mTextEditor.data() )

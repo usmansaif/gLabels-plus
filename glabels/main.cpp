@@ -59,13 +59,16 @@ int main( int argc, char **argv )
                 }
         }
 
+        // Must be set before QApplication is constructed: Qt registers this ID with the
+        // desktop portal, which rejects it once any other portal call has been made.
+        QApplication::setDesktopFileName( glabels::model::Version::DESKTOP_FILE_NAME );
+
         QApplication app( argc, argv );
 
         QCoreApplication::setOrganizationName( glabels::model::Version::ORGANIZATION_NAME );
         QCoreApplication::setOrganizationDomain( glabels::model::Version::ORGANIZATION_DOMAIN );
         QCoreApplication::setApplicationName( glabels::model::Version::APPLICATION_NAME );
         QCoreApplication::setApplicationVersion( glabels::model::Version::LONG_STRING );
-        QApplication::setDesktopFileName( glabels::model::Version::DESKTOP_FILE_NAME );
 
         // gLabels Plus app icon for every window and dialog (main windows, dialogs,
         // message boxes, wizards, splash, ...): Qt uses the application icon for

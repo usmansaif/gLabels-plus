@@ -42,7 +42,9 @@ set (glabels_sources
   AiBridge.cpp
   AiConnectDialog.cpp
   ClaudeHost.cpp
+  ClaudeActivity.cpp
   ClaudeChatDock.cpp
+  ClaudeStream.cpp
   McpServer.cpp
   PropertiesView.cpp
   Preview.cpp
@@ -106,6 +108,7 @@ set (glabels_qobject_headers
   CustomSymbols.hpp
   AiBridge.hpp
   AiConnectDialog.hpp
+  ClaudeActivity.hpp
   ClaudeChatDock.hpp
   McpServer.hpp
   StartupView.hpp

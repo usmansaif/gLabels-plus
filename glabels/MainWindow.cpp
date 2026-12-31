@@ -401,6 +401,10 @@ namespace glabels
                 syncRotationSpin();
                 syncPageButton();
                 updateChromeVisibility();
+                if ( mClaudeChatDock )
+                {
+                        mClaudeChatDock->labelChanged();
+                }
         }
 
 
@@ -2555,6 +2559,15 @@ namespace glabels
         UndoRedoModel* MainWindow::undoRedoModel() const
         {
                 return mUndoRedoModel.get();
+        }
+
+
+        ///
+        /// Get label editor
+        ///
+        LabelEditor* MainWindow::labelEditor() const
+        {
+                return mLabelEditor;
         }
 
 

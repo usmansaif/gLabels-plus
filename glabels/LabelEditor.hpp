@@ -27,18 +27,24 @@
 #include "model/ModelObject.hpp"
 #include "model/Region.hpp"
 
+#include <QElapsedTimer>
 #include <QLabel>
 #include <QPainter>
 #include <QPointer>
 #include <QScrollArea>
 #include <QTextEdit>
+#include <QTimer>
 #include <QWidget>
+
+#include <memory>
+#include <vector>
 
 
 namespace glabels
 {
 
         // Forward References
+        class ClaudeActivity;
         class UndoRedoModel;
 
 
@@ -152,6 +158,27 @@ namespace glabels
                 void endTextEdit( bool commit );
         private:
                 void positionTextEditor();
+
+
+                /////////////////////////////////////
+                // Showing what an AI assistant does.  This is only drawn, the label
+                // itself changes when the assistant's edit is applied.
+                /////////////////////////////////////
+        public:
+                /// What the assistant is doing, shown over the label; empty when it is done
+                void setAssistantStatus( const QString& status );
+
+                /// Show objects that are still being written, instead of the label's own
+                /// (dimmed) or on top of them.  Takes ownership.
+                void setAssistantPreview( const QList<model::ModelObject*>& objects, bool replacesLabel );
+                void clearAssistantPreview();
+
+                /// Fade in objects the assistant just added, one after the other.  Those
+                /// that were shown as a preview already are just there.
+                void revealObjects( const QList<model::ModelObject*>& objects );
+        private:
+                double revealOpacity( const model::ModelObject* object ) const;
+                void drawAssistantLayer( QPainter* painter );
 
 
                 /////////////////////////////////////
@@ -326,6 +353,14 @@ namespace glabels
 
                 /* Position/size readout that follows the cursor while dragging */
                 QLabel*                      mDragInfo{ nullptr };
+
+                /* AI assistant at work */
+                ClaudeActivity*                                  mAssistantActivity{ nullptr };
+                std::vector<std::unique_ptr<model::ModelObject>> mAssistantPreview;
+                bool                                             mAssistantReplaces{ false };
+                QList<QPointer<model::ModelObject>>              mRevealObjects;
+                QElapsedTimer                                    mRevealClock;
+                QTimer                                           mRevealTimer;
 
         };
 

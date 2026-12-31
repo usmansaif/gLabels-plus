@@ -16,7 +16,7 @@ Jaye Evins. It adds a refreshed interface, faster ways to work, and new barcode 
 
 | | |
 |:--|:--|
-| **Version** | 5.1.6 |
+| **Version** | 5.1.7 |
 | **Maintainer** | [Usman Saif](https://usmansaif.com) |
 | **Original author** | Jaye Evins (gLabels) |
 | **License** | GPL v3 or later |

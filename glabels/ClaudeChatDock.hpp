@@ -29,11 +29,15 @@
 #include <QStringList>
 #include <QTimer>
 
+class QImage;
 class QLabel;
+class QMimeData;
 class QPlainTextEdit;
 class QPushButton;
+class QScrollArea;
 class QStackedWidget;
 class QTextBrowser;
+class QVBoxLayout;
 class QToolButton;
 class QUrl;
 class QWidget;
@@ -41,6 +45,7 @@ class QWidget;
 
 namespace glabels
 {
+        class ClaudeActivity;
         class MainWindow;
 
 
@@ -64,6 +69,9 @@ namespace glabels
                 /// Put the cursor in the message box
                 void focusInput();
 
+                /// The window shows another label: suggest what fits it
+                void labelChanged();
+
         protected:
                 void showEvent( QShowEvent* event ) override;
                 bool eventFilter( QObject* watched, QEvent* event ) override;
@@ -81,10 +89,17 @@ namespace glabels
                 void setBusy( bool busy );
                 void moveTo( Qt::DockWidgetArea area );
                 void updateSendButton();
+                void setActivity( const QString& text );
+                void updatePreview();
+                void endPreview();
 
                 // Attachments
                 void chooseAttachments();
                 bool addAttachments( const QList<QUrl>& urls );
+                bool addPastedImage( const QImage& image );
+                static bool canAttach( const QMimeData* data );
+                bool attachFrom( const QMimeData* data );
+                void showDropHint( bool show );
                 void removeAttachment( const QString& path );
                 void updateAttachmentBar();
 
@@ -98,19 +113,26 @@ namespace glabels
                 void scrollToEndIfFollowing( bool following );
                 bool isFollowing() const;
                 void updateEmptyState();
+                void updateSuggestions();
 
                 MainWindow*     mWindow;
 
                 QStackedWidget* mPages;
                 QLabel*         mStatus;
+                ClaudeActivity* mActivity;
                 QToolButton*    mStopButton;
                 QToolButton*    mNewButton;
                 QTextBrowser*   mTranscript;
-                QWidget*        mSuggestions;
+                QScrollArea*    mWelcome;            // instead of the transcript, until the first message
+                QLabel*         mWelcomeIntro;
+                QVBoxLayout*    mSuggestionLayout;
                 QPlainTextEdit* mInput;
                 QToolButton*    mSendButton;
                 QToolButton*    mAttachButton;
                 QWidget*        mAttachmentBar;
+                QScrollArea*    mAttachmentScroll;
+                QWidget*        mChatPage;
+                QLabel*         mDropHint;           // covers the chat while files are dragged over it
                 QLabel*         mMissingText;
                 QPushButton*    mInstallButton;
 
@@ -127,14 +149,19 @@ namespace glabels
                 bool            mBusy = false;
                 bool            mStopping = false;
                 bool            mHasMessages = false;
+                bool            mFollowing = true;           // the transcript is at its end
 
                 // The Claude text being streamed into the transcript
                 int             mStreamStart = -1;
                 QString         mStreamText;
                 bool            mTurnHeaderShown = false;
                 QTimer          mRenderTimer;
-                QTimer          mDotsTimer;
-                int             mDots = 0;
+
+                // The label edit Claude is writing, shown in the editor as it goes
+                QString         mToolName;
+                QString         mToolJson;
+                int             mPreviewCount = 0;
+                QTimer          mPreviewTimer;
                 QSet<QString>   mFailedToolIds;
         };
 

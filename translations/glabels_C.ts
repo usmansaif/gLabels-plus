@@ -2007,10 +2007,6 @@ You can install it yourself from claude.com/claude-code.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>&lt;b&gt;Design labels by chatting.&lt;/b&gt;&lt;br&gt;Describe what you need and Claude builds it in the editor. You can undo anything with Ctrl+Z.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Design a 100 × 150 mm shipping label with a barcode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2020,6 +2016,46 @@ You can install it yourself from claude.com/claude-code.</source>
     </message>
     <message>
         <source>Check this label for text that doesn&apos;t fit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Claude: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drawing object %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not save the pasted picture in %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pasted picture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Claude can change the label you have open. Undo anything with Ctrl+Z.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check this label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Improve the layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tidy up the layout and alignment of this label</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2051,11 +2087,32 @@ You can install it yourself from claude.com/claude-code.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>What would you like to make?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Attach files for Claude to use, such as a logo or a data file.
+You can also drop files on the chat, or paste files and pictures.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drop to attach</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Could not start Claude Code (%1): %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Claude could not reach the gLabels Plus tools.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Writing a reply</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Thinking</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2095,11 +2152,6 @@ You can install it yourself from claude.com/claude-code.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Attach files for Claude to use, such as a logo or a data file.
-You can also drop files here or paste them.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Attach Files for Claude</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2109,6 +2161,46 @@ You can also drop files here or paste them.</source>
     </message>
     <message>
         <source>Remove this attachment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add a QR code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fill in from a list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Help me print this label for every row of a spreadsheet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Describe a label and Claude builds it in the editor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shipping label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Price tag</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Address labels</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Make a sheet of address labels</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Labels from a list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Help me make labels from a spreadsheet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

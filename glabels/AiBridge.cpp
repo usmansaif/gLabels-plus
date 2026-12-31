@@ -22,6 +22,7 @@
 #include "AiBridge.hpp"
 
 #include "CustomSymbols.hpp"
+#include "LabelEditor.hpp"
 #include "MainWindow.hpp"
 #include "SymbolsDialog.hpp"
 #include "UndoRedoModel.hpp"
@@ -329,6 +330,13 @@ namespace glabels
         int AiBridge::documentId( MainWindow* window )
         {
                 return docId( window );
+        }
+
+
+        QList<model::ModelObject*> AiBridge::previewObjects( const QString& xml, const model::Model* model )
+        {
+                QString error;
+                return parseObjects( xml, model, nullptr, &error );
         }
 
 
@@ -764,6 +772,7 @@ Tips for good labels:
                         m->addObject( object );
                 }
                 window->showEditorPage();
+                window->labelEditor()->revealObjects( objects );
                 noteActivity( window, tr("updated the label (%n object(s))", "", objects.size()) );
 
                 return ok( QString( "The label now has %1 objects. Use render_preview to check it." ).arg( objects.size() ) );
@@ -799,6 +808,7 @@ Tips for good labels:
                         m->selectObject( object );
                 }
                 window->showEditorPage();
+                window->labelEditor()->revealObjects( objects );
                 noteActivity( window, tr("added %n object(s)", "", objects.size()) );
 
                 return ok( QString( "Added %1 objects (indices %2-%3)." )
@@ -1151,6 +1161,7 @@ Tips for good labels:
                         m->unselectAll();
                         m->selectObject( object );
                         window->showEditorPage();
+                        window->labelEditor()->revealObjects( { object } );
                         noteActivity( window, tr("inserted the %1 symbol").arg( s.name ) );
                         return ok( QString( "Inserted \"%1\" as object %2." ).arg( s.name ).arg( m->objectList().size() - 1 ) );
                 }
@@ -1244,6 +1255,7 @@ Tips for good labels:
                 m->unselectAll();
                 m->selectObject( object );
                 window->showEditorPage();
+                window->labelEditor()->revealObjects( { object } );
                 noteActivity( window, tr("added the image %1").arg( info.fileName() ) );
                 return ok( QString( "Added %1 as object %2 (%3 × %4 mm), embedded in the label." )
                            .arg( info.fileName() ).arg( m->objectList().size() - 1 ).arg( round2( w ) ).arg( round2( h ) ) );

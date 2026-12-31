@@ -78,6 +78,15 @@
   </screenshots>
   <translation type="qt">glabels-qt/translations/glabels</translation>
   <releases>
+    <release version="5.1.7" date="2026-12-31">
+      <description>
+        <ul>
+          <li>Watch Claude place each object on the label as it works</li>
+          <li>Paste pictures into the Claude chat, or drop files anywhere on it</li>
+          <li>New Claude chat start screen with suggestions that fit the open label</li>
+        </ul>
+      </description>
+    </release>
     <release version="5.1.6" date="2026-11-28">
       <description>
         <ul>
